@@ -14,5 +14,9 @@ namespace ChocolateyGui.Common.Services
         Stream OpenFile(string defaultExtension, string filter);
 
         Stream SaveFile(string defaultExtension, string filter);
+
+        string GetFolderPath(string defaultLocation, string description = null);
+
+        string GetFilePath(string defaultExtension, string filter);
     }
 }

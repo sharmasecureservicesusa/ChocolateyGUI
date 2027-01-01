@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using ChocolateyGui.Common.Models;
+using NuGet.Versioning;
 
 namespace ChocolateyGui.Common.Services
 {
@@ -18,21 +19,30 @@ namespace ChocolateyGui.Common.Services
 
         Task<IEnumerable<Package>> GetInstalledPackages();
 
+        [Obsolete("Use the new overload that includes passing in the source for the package as well.")]
         Task<IReadOnlyList<OutdatedPackage>> GetOutdatedPackages(bool includePrerelease = false, string packageName = null, bool forceCheckForOutdatedPackages = false);
+
+        Task<IReadOnlyList<OutdatedPackage>> GetOutdatedPackages(bool includePrerelease = false, bool forceCheckForOutdatedPackages = false, ChocolateySource source = null);
 
         Task<PackageResults> Search(string query, PackageSearchOptions options);
 
         Task<Package> GetByVersionAndIdAsync(string id, string version, bool isPrerelease);
 
+        Task<List<NuGetVersion>> GetAvailableVersionsForPackageIdAsync(string id, int page, int pageSize, bool includePreRelease);
+
         Task<PackageOperationResult> InstallPackage(
             string id,
             string version = null,
             Uri source = null,
-            bool force = false);
+            bool force = false,
+            AdvancedInstall advancedInstallOptions = null);
 
         Task<PackageOperationResult> UninstallPackage(string id, string version, bool force = false);
 
+        [Obsolete("Use the new overload that includes passing in the version for the package as well.")]
         Task<PackageOperationResult> UpdatePackage(string id, Uri source = null);
+
+        Task<PackageOperationResult> UpdatePackage(string id, string version = null, Uri source = null);
 
         Task<PackageOperationResult> PinPackage(string id, string version);
 
@@ -57,5 +67,7 @@ namespace ChocolateyGui.Common.Services
         Task DisableSource(string id);
 
         Task<bool> RemoveSource(string id);
+
+        Task ExportPackages(string exportFilePath, bool includeVersionNumbers);
     }
 }

@@ -1,17 +1,17 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
-
+  <!-- 
+    Microsoft ResX Schema 
+    
     Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
     associated with the data types.
-
+    
     Example:
-
+    
     ... ado.net/XML headers & schema ...
     <resheader name="resmimetype">text/microsoft-resx</resheader>
     <resheader name="version">2.0</resheader>
@@ -26,36 +26,36 @@
         <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
         <comment>This is a comment</comment>
     </data>
-
-    There are any number of "resheader" rows that contain simple
+                
+    There are any number of "resheader" rows that contain simple 
     name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
     mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
     extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
     read any of the formats listed below.
-
+    
     mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
+    value   : The object must be serialized with 
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-
+    
     mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
+    value   : The object must be serialized with 
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
             : and then encoded with base64 encoding.
 
     mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
+    value   : The object must be serialized into a byte array 
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
@@ -179,14 +179,14 @@ Error {2}{3}</value>
     <value>Failed to unpin package.</value>
   </data>
   <data name="ChocolateyRemotePackageService_UpdateFailedMessage" xml:space="preserve">
-    <value>Failed to update package "{0}".
+    <value>Failed to upgrade package "{0}".
 Error: {1}{2}</value>
-    <comment>{0} = The name of the package that failed to update
+    <comment>{0} = The name of the package that failed to upgrade
 {1} = A collection of messages returned from Chocolatey
 {2} = The message of the exception that is being thrown</comment>
   </data>
   <data name="ChocolateyRemotePackageService_UpdateFailedTitle" xml:space="preserve">
-    <value>Failed to update package.</value>
+    <value>Failed to upgrade package.</value>
   </data>
   <data name="Controls_PackageListByAuthor" xml:space="preserve">
     <value>By: </value>
@@ -204,7 +204,7 @@ Error: {1}{2}</value>
     <value>Install</value>
   </data>
   <data name="Controls_PackagesContextMenuPin" xml:space="preserve">
-    <value>Pin (Ignore Updates)</value>
+    <value>Pin (Ignore Upgrades)</value>
   </data>
   <data name="Controls_PackagesContextMenuReinstall" xml:space="preserve">
     <value>Reinstall</value>
@@ -216,7 +216,7 @@ Error: {1}{2}</value>
     <value>Unpin</value>
   </data>
   <data name="Controls_PackagesContextMenuUpdate" xml:space="preserve">
-    <value>Update</value>
+    <value>Upgrade</value>
   </data>
   <data name="LocalSourceViewModel_Chocolatey" xml:space="preserve">
     <value>Chocolatey</value>
@@ -229,7 +229,7 @@ Error: {1}{2}</value>
     <value>Packages</value>
   </data>
   <data name="LocalSourceViewModel_UpdateAvailableForChocolatey" xml:space="preserve">
-    <value>There's an update available for Chocolatey.</value>
+    <value>There's an upgrade available for Chocolatey.</value>
   </data>
   <data name="LocalSourceView_ButtonExport" xml:space="preserve">
     <value>Export</value>
@@ -244,13 +244,13 @@ Error: {1}{2}</value>
     <value>Check for outdated packages (forced)</value>
   </data>
   <data name="LocalSourceView_ButtonUpdateAll" xml:space="preserve">
-    <value>Update All</value>
+    <value>Upgrade All</value>
   </data>
   <data name="LocalSourceView_CheckboxMatchExact" xml:space="preserve">
     <value>Match Word Exactly</value>
   </data>
   <data name="LocalSourceView_CheckboxPkgsWithUpdates" xml:space="preserve">
-    <value>Show Only Packages with Updates</value>
+    <value>Show Only Packages with Upgrades</value>
   </data>
   <data name="LocalSourceView_Grid_Authors" xml:space="preserve">
     <value>Authors</value>
@@ -287,7 +287,7 @@ Error: {1}{2}</value>
     <value>Failed to Unpin</value>
   </data>
   <data name="PackageViewModel_FailedToUpdate" xml:space="preserve">
-    <value>Failed to Update</value>
+    <value>Failed to Upgrade</value>
   </data>
   <data name="PackageViewModel_InstallingPackage" xml:space="preserve">
     <value>Installing package</value>
@@ -359,7 +359,7 @@ NOTE: Probably only necessary to change in RTL languages.</comment>
     <value>Install</value>
   </data>
   <data name="PackageView_ButtonPin" xml:space="preserve">
-    <value>Pin (Ignore Updates)</value>
+    <value>Pin (Ignore Upgrades)</value>
   </data>
   <data name="PackageView_ButtonReinstall" xml:space="preserve">
     <value>Reinstall</value>
@@ -371,7 +371,7 @@ NOTE: Probably only necessary to change in RTL languages.</comment>
     <value>Unpin</value>
   </data>
   <data name="PackageView_ButtonUpdate" xml:space="preserve">
-    <value>Update</value>
+    <value>Upgrade</value>
   </data>
   <data name="PackageView_Dependencies" xml:space="preserve">
     <value>Dependencies</value>
@@ -421,7 +421,7 @@ NOTE: Probably only necessary to change in RTL languages.</comment>
   <data name="RemoteSourceViewModel_FailedToLoadRemotePackages" xml:space="preserve">
     <value>Failed to load remote packages!
 {0}</value>
-    <comment>{0} = The exception message that occured</comment>
+    <comment>{0} = The exception message that occurred</comment>
   </data>
   <data name="RemoteSourceViewModel_FeedSearchError" xml:space="preserve">
     <value>Feed Search Error</value>
@@ -432,6 +432,9 @@ NOTE: Probably only necessary to change in RTL languages.</comment>
   </data>
   <data name="RemoteSourceViewModel_SortSelectionAtoZ" xml:space="preserve">
     <value>A-Z</value>
+    <comment>The letter 'A' should be translated to the first letter in your language,
+and the letter 'Z' to the last letter in your alphabet.
+Or if there is a traditional way to show sorting by the Title in your language, that should be used instead.</comment>
   </data>
   <data name="RemoteSourceViewModel_SortSelectionPopularity" xml:space="preserve">
     <value>Popularity</value>
@@ -444,13 +447,13 @@ NOTE: Probably only necessary to change in RTL languages.</comment>
     <value>Authors:</value>
   </data>
   <data name="RemoteSourceView_ButtonGoBackAPage" xml:space="preserve">
-    <value>Go Back a Page</value>
+    <value>Back</value>
   </data>
   <data name="RemoteSourceView_ButtonGoForwardAPage" xml:space="preserve">
     <value>Next</value>
   </data>
   <data name="RemoteSourceView_ButtonGotoFirstPage" xml:space="preserve">
-    <value>Go to First Page</value>
+    <value>First</value>
   </data>
   <data name="RemoteSourceView_ButtonGotoLastPage" xml:space="preserve">
     <value>Last</value>
@@ -632,9 +635,6 @@ NOTE: Probably only necessary to change in RTL languages.</comment>
   <data name="RemoteSourceViewModel_FetchingPackages" xml:space="preserve">
     <value>Fetching packages...</value>
   </data>
-  <data name="LocalSourceView_ToolTip_InstalledSideBySide" xml:space="preserve">
-    <value>Installed Side by Side with another version of the same package.</value>
-  </data>
   <data name="LocalSourceView_ToolTip_Pinned" xml:space="preserve">
     <value>Pinned</value>
   </data>
@@ -669,7 +669,7 @@ NOTE: Probably only necessary to change in RTL languages.</comment>
     <value>Enables live search, which returns results after a short delay without clicking the search button.</value>
   </data>
   <data name="PackageView_Version" xml:space="preserve">
-    <value>Version</value>
+    <value>Installed Version</value>
   </data>
   <data name="AboutView_History" xml:space="preserve">
     <value>History</value>
@@ -884,7 +884,7 @@ Normal:
     <value>This action will delete all cached icons that appear on the Tile Views of Chocolatey GUI.  Are you sure you want to proceed (this action cannot be undone)?</value>
   </data>
   <data name="Dialog_AreYouSureOutdatedPackagesMessage" xml:space="preserve">
-    <value>This action will delete the file containing the list of outdated packages for this computer.  Are you sure you want to proceed (this action cannot be undone)?</value>
+    <value>This action will delete the files containing the list of outdated packages for this computer.  Are you sure you want to proceed (this action cannot be undone)?</value>
   </data>
   <data name="Dialog_AreYouSureTitle" xml:space="preserve">
     <value>Are you sure?</value>
@@ -999,5 +999,416 @@ Normal:
   </data>
   <data name="Application_OutdatedPackagesError" xml:space="preserve">
     <value>Unable to serialize Outdated Packages Cache file.</value>
+  </data>
+  <data name="SettingsView_TogglePreventAllPackageIconDownloads" xml:space="preserve">
+    <value>Prevents the download of the icon for all package. NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed.</value>
+  </data>
+  <data name="SettingsView_ConfigDefaultSourceName" xml:space="preserve">
+    <value>The name of the source which should be shown by default when opening application. NOTE: This configuration setting will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed.</value>
+  </data>
+  <data name="SettingsView_ToggleHideAllRemoteChocolateySources" xml:space="preserve">
+    <value>Controls whether or not remote sources (for example the Chocolatey Community Repository) are displayed in Chocolatey GUI.  Enabling this feature makes Chocolatey GUI a read-only application, that will only show the currently installed packages.  NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed.</value>
+  </data>
+  <data name="SettingsView_ToggleDefaultToDarkMode" xml:space="preserve">
+    <value>Default to dark mode. It is still possible to switch during use.</value>
+  </data>
+  <data name="Application_OperationInstall" xml:space="preserve">
+    <value>Install the most recent package version</value>
+  </data>
+  <data name="Application_OperationNotAllowed" xml:space="preserve">
+    <value>This operation is not available due to the global setting of:
+
+backgroundServiceAllowedCommands configuration option
+
+Please contact your System Administrator to enable this operation.</value>
+  </data>
+  <data name="Application_OperationPin" xml:space="preserve">
+    <value>Pin package to currently installed package version</value>
+  </data>
+  <data name="Application_OperationReinstall" xml:space="preserve">
+    <value>Reinstall the most recent package version</value>
+  </data>
+  <data name="Application_OperationUninstall" xml:space="preserve">
+    <value>Uninstall the currently installed package version</value>
+  </data>
+  <data name="Application_OperationUnpin" xml:space="preserve">
+    <value>Unpin from the currently installed package version</value>
+  </data>
+  <data name="Application_OperationUpgrade" xml:space="preserve">
+    <value>Upgrade the currently installed package version</value>
+  </data>
+  <data name="LocalSourceView_ButtonUpdateAllDisabled" xml:space="preserve">
+    <value>No packages need to be upgraded</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_AdvancedOptions_Header" xml:space="preserve">
+    <value>Advanced Options</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_AllowDowngrade_Header" xml:space="preserve">
+    <value>Allow Downgrade</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_AllowDowngrade_ToolTip" xml:space="preserve">
+    <value>Should an attempt at downgrading be allowed?</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_AllowEmptyChecksumsSecure_Header" xml:space="preserve">
+    <value>Allow Empty Checksums Secure</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_AllowEmptyChecksumsSecure_ToolTip" xml:space="preserve">
+    <value>Allow packages to have empty checksums for downloaded resources from secure locations (HTTPS).  Only overrides the value in the configuration when 'On' is specified.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_AllowEmptyChecksums_Header" xml:space="preserve">
+    <value>Allow Empty Checksums</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_AllowEmptyChecksums_ToolTip" xml:space="preserve">
+    <value>Allow packages to have empty/missing checksums for downloaded resources from non-secure locations (HTTP, FTP). Using this switch is not recommended if using sources that download resources from the internet. Only overrides the value in the configuration when 'On' is specified.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ApplyInstallArgumentsToDependencies_Header" xml:space="preserve">
+    <value>Apply Install Arguments to Dependencies</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ApplyInstallArgumentsToDependencies_ToolTip" xml:space="preserve">
+    <value>Should install arguments be applied to dependent packages?</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ApplyPackageParametersToDependencies_Header" xml:space="preserve">
+    <value>Apply Package Parameters to Dependencies</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ApplyPackageParametersToDependencies_ToolTip" xml:space="preserve">
+    <value>Should package parameters be applied to dependent packages?</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Buttons_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Buttons_Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ChecksumOptions_Header" xml:space="preserve">
+    <value>Checksum Options</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DependencyOptions_Header" xml:space="preserve">
+    <value>Dependency Options</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksum64bit_Header" xml:space="preserve">
+    <value>Download Checksum 64bit</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksum64bit_ToolTip" xml:space="preserve">
+    <value>A user provided checksum for 64bit downloaded resources for the package. Overrides the package 64-bit checksum (if it has one).</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksumType64bit_Header" xml:space="preserve">
+    <value>Download Checksum Type 64bit</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksumType64bit_ToolTip" xml:space="preserve">
+    <value>A user provided checksum for 64bit downloaded resources for the package. Overrides the package 64-bit checksum (if it has one).</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksumType_Header" xml:space="preserve">
+    <value>Download Checksum Type</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksumType_ToolTip" xml:space="preserve">
+    <value>A user provided checksum type. Overrides the package checksum type (if it has one). Used in conjunction with Download Checksum.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksum_Header" xml:space="preserve">
+    <value>Download Checksum</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_DownloadChecksum_ToolTip" xml:space="preserve">
+    <value>A user provided checksum for downloaded resources for the package. Overrides the package checksum (if it has one).</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ExecutionTimeoutInSeconds_Header" xml:space="preserve">
+    <value>Execution Timeout In Seconds</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ExecutionTimeoutInSeconds_ToolTip" xml:space="preserve">
+    <value>The time to allow a command to finish before timing out. Overrides the default execution timeout in the configuration. '0' for infinite starting in Chocolatey Version 0.10.4.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ForceDependencies_Header" xml:space="preserve">
+    <value>Force Dependencies</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_ForceDependencies_ToolTip" xml:space="preserve">
+    <value>Force dependencies to be reinstalled when force installing package(s). Must be used in conjunction with --force.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Forcex86_Header" xml:space="preserve">
+    <value>Force x86</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Forcex86_ToolTip" xml:space="preserve">
+    <value>Force x86 (32bit) installation on 64 bit systems</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_IgnoreChecksums_Header" xml:space="preserve">
+    <value>Ignore Checksums</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_IgnoreChecksums_ToolTip" xml:space="preserve">
+    <value>Ignore checksums provided by the package. Overrides the default feature 'checksumFiles' if it is set to 'True'. Only overrides the value in the configuration when 'On' is specified.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_IgnoreDependencies_Header" xml:space="preserve">
+    <value>Ignore Dependencies</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_IgnoreDependencies_ToolTip" xml:space="preserve">
+    <value>Ignore dependencies when installing package(s).</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_InstallArguments_Header" xml:space="preserve">
+    <value>Install Arguments</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_InstallArguments_ToolTip" xml:space="preserve">
+    <value>Install Arguments to pass to the native installer in the package</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_LogFile_Header" xml:space="preserve">
+    <value>Log File</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_LogFile_ToolTip" xml:space="preserve">
+    <value>File to output to in addition to regular loggers.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_NotSilent_Header" xml:space="preserve">
+    <value>Not Silent</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_NotSilent_ToolTip" xml:space="preserve">
+    <value>Do not install this silently.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_OverrideArguments_Header" xml:space="preserve">
+    <value>Override Arguments</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_OverrideArguments_ToolTip" xml:space="preserve">
+    <value>Should install arguments be used exclusively without appending to current package passed arguments?</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_PackageParameters_Header" xml:space="preserve">
+    <value>Package Parameters</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_PackageParameters_ToolTip" xml:space="preserve">
+    <value>Parameters to pass to the package</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_PreRelease_Header" xml:space="preserve">
+    <value>PreRelease</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_PreRelease_ToolTip" xml:space="preserve">
+    <value>Include Prereleases?</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_RequireChecksums_Header" xml:space="preserve">
+    <value>Require Checksums</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_RequireChecksums_ToolTip" xml:space="preserve">
+    <value>Requires packages to have checksums for downloaded resources (both non-secure and secure).</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_SkipPowerShell_Header" xml:space="preserve">
+    <value>Skip PowerShell</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_SkipPowerShell_ToolTip" xml:space="preserve">
+    <value>Do not run chocolateyInstall.ps1.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Title_Install" xml:space="preserve">
+    <value>Install Options</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Version_Header" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Version_Invalid" xml:space="preserve">
+    <value>Enter a valid version number, such as 1.2.3.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Version_ToolTip" xml:space="preserve">
+    <value>A specific version to install</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_IncludePreRelease_Content" xml:space="preserve">
+    <value>Include PreRelease?</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_IncludePreRelease_ToolTip" xml:space="preserve">
+    <value>Include prerelease package in the version list</value>
+  </data>
+  <data name="Dialog_AreYourSureRemoveSourceMessage" xml:space="preserve">
+    <value>This action will remove the '{0}' source from both Chocolatey and Chocolatey GUI.  Are you sure you want to proceed (this action cannot be undone)?</value>
+    <comment>{0} = The id of the source which is away to be deleted, i.e. chocolatey, chocolatey.licensed, etc</comment>
+  </data>
+  <data name="Dialog_AreYouSureUpdateAllMessage" xml:space="preserve">
+    <value>This action, depending on the number of currently outdated packages, may take a long time to complete. Are you sure that you want to continue?</value>
+  </data>
+  <data name="Dialog_AreYouSureReinstallMessage" xml:space="preserve">
+    <value>This action will attempt to reinstall the '{0}' package.  Are you sure you want to proceed?</value>
+    <comment>{0} = The id of the package that is going to be reinstalled</comment>
+  </data>
+  <data name="Dialog_AreYouSureUninstallMessage" xml:space="preserve">
+    <value>This action will attempt to uninstall the '{0}' package. Are you sure you want to proceed?</value>
+    <comment>{0} = The id of the package that is going to be uninstalled</comment>
+  </data>
+  <data name="SettingsView_SearchWatermark" xml:space="preserve">
+    <value>Search...</value>
+  </data>
+  <data name="SettingsView_ToggleHideThisPCSourceDescription" xml:space="preserve">
+    <value>Controls whether or not the This PC source is displayed in Chocolatey GUI.  Enabling this feature means that Chocolatey GUI will no longer show a list of all the currently installed packages on the machine.  NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed.</value>
+  </data>
+  <data name="SettingsView_TogglePreventUsageOfUpdateAllButtonDescription" xml:space="preserve">
+    <value>Prevents the ability for user to use the Upgrade All button. NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed.</value>
+  </data>
+  <data name="SettingsView_ToggleSkipModalDialogConfirmationDescription" xml:space="preserve">
+    <value>Skip modal dialog confirmations when performing potentially destructive actions.</value>
+  </data>
+  <data name="LocalSourceViewModel_ExportComplete" xml:space="preserve">
+    <value>All the currently installed packages have been exported to {0}</value>
+    <comment>{0} = The path to where the exported packages have been placed</comment>
+  </data>
+  <data name="SettingsView_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="RemoteSourceView_TooltipGoBackAPage" xml:space="preserve">
+    <value>Go to the Previous Page</value>
+  </data>
+  <data name="RemoteSourceView_TooltipGoForwardAPage" xml:space="preserve">
+    <value>Go to the Next Page</value>
+  </data>
+  <data name="RemoteSourceView_TooltipGotoFirstPage" xml:space="preserve">
+    <value>Go to the First Page</value>
+  </data>
+  <data name="RemoteSourceView_TooltipGotoLastPage" xml:space="preserve">
+    <value>Go to the Last Page</value>
+  </data>
+  <data name="ChocolateyGUI_AllowNonAdminAccessToSettingsTitle" xml:space="preserve">
+    <value>Allow Non Admin Access to Settings</value>
+  </data>
+  <data name="ChocolateyGUI_DefaultSourceNameTitle" xml:space="preserve">
+    <value>Default Source Name</value>
+  </data>
+  <data name="ChocolateyGUI_DefaultToDarkModeTitle" xml:space="preserve">
+    <value>Default to Dark Mode</value>
+  </data>
+  <data name="ChocolateyGUI_DefaultToTileViewForLocalSourceTitle" xml:space="preserve">
+    <value>Default to Tile View for Local Sources</value>
+  </data>
+  <data name="ChocolateyGUI_DefaultToTileViewForRemoteSourceTitle" xml:space="preserve">
+    <value>Default to Tile View for Remote Sources</value>
+  </data>
+  <data name="ChocolateyGUI_ExcludeInstalledPackagesTitle" xml:space="preserve">
+    <value>Exclude Installed Packages</value>
+  </data>
+  <data name="ChocolateyGUI_HideAllRemoteChocolateySourcesTitle" xml:space="preserve">
+    <value>Hide All Remote Chocolatey Sources</value>
+  </data>
+  <data name="ChocolateyGUI_HideThisPCSourceTitle" xml:space="preserve">
+    <value>Hide This PC Source</value>
+  </data>
+  <data name="ChocolateyGUI_NumberOfPackageVersionsForSelectionTitle" xml:space="preserve">
+    <value>Number of Package Versions for Selection</value>
+  </data>
+  <data name="ChocolateyGUI_OutdatedPackagesCacheDurationInMinutesTitle" xml:space="preserve">
+    <value>Outdated Packages Cache Duration in Minutes</value>
+  </data>
+  <data name="ChocolateyGUI_PreventAllPackageIconDownloadsTitle" xml:space="preserve">
+    <value>Prevent All Package Icon Downloads</value>
+  </data>
+  <data name="ChocolateyGUI_PreventAutomatedOutdatedPackagesCheckTitle" xml:space="preserve">
+    <value>Prevent Automated Outdated Packages Check</value>
+  </data>
+  <data name="ChocolateyGUI_PreventPreloadTitle" xml:space="preserve">
+    <value>Prevent Preload</value>
+  </data>
+  <data name="ChocolateyGUI_PreventUsageOfUpdateAllButtonTitle" xml:space="preserve">
+    <value>Prevent Usage of Upgrade All Button</value>
+  </data>
+  <data name="ChocolateyGUI_SkipModalDialogConfirmationTitle" xml:space="preserve">
+    <value>Skip Modal Dialog Confirmation</value>
+  </data>
+  <data name="ChocolateyGUI_ShowAdditionalPackageInformationTitle" xml:space="preserve">
+    <value>Show Additional Package Information</value>
+  </data>
+  <data name="ChocolateyGUI_ShowConsoleOutputTitle" xml:space="preserve">
+    <value>Show Console Output</value>
+  </data>
+  <data name="ChocolateyGUI_UseKeyboardBindingsTitle" xml:space="preserve">
+    <value>Use Keyboard Bindings</value>
+  </data>
+  <data name="PackageView_InstallAdvanced" xml:space="preserve">
+    <value>Install Advanced</value>
+  </data>
+  <data name="ChocolateyGUI_HidePackageDownloadCountTitle" xml:space="preserve">
+    <value>Hide Package Download Count</value>
+  </data>
+  <data name="ChocolateyGUI_ShowAggregatedSourceViewTitle" xml:space="preserve">
+    <value>Show Aggregated Source View</value>
+  </data>
+  <data name="SettingsView_ConfigNameFormat" xml:space="preserve">
+    <value>Original Name for this Configuration: '{0}'</value>
+    <comment>{0} = The Name of this Configuration</comment>
+  </data>
+  <data name="SettingsView_FeatureTitleFormat" xml:space="preserve">
+    <value>Original Title for this Feature: '{0}'</value>
+    <comment>{0} = The Title of the Feature</comment>
+  </data>
+  <data name="ChocolateyGUI_UseDelayedSearchTitle" xml:space="preserve">
+    <value>Use Delayed Search</value>
+  </data>
+  <data name="Application_PackageArgumentsError" xml:space="preserve">
+    <value>There was an error attempting to read the contents of the .arguments file for version {0} of package '{1}'.  See log file for more information.</value>
+    <comment>{0} = The version of the selected package
+{1} = The id for the currently selected package
+</comment>
+  </data>
+  <data name="PackageView_ButtonPackageArguments" xml:space="preserve">
+    <value>View Package Arguments</value>
+  </data>
+  <data name="PackageView_UnableToFindArgumentsFile" xml:space="preserve">
+    <value>Unable to locate .arguments file for version {0} of package '{1}'</value>
+    <comment>{0} = The version of the selected package  {1} = The id for the currently selected package</comment>
+  </data>
+  <data name="PackageViewModel_ArgumentsForPackageFormat" xml:space="preserve">
+    <value>Arguments for the Package {0}</value>
+    <comment>{0} = The Title of the package</comment>
+  </data>
+  <data name="PackageArgumentService_RedactedArgument" xml:space="preserve">
+    <value>[REDACTED ARGUMENT]</value>
+  </data>
+  <data name="PackageViewModel_NoArgumentsAvailableForPackage" xml:space="preserve">
+    <value>There are no Persisted Arguments available for this package!</value>
+  </data>
+  <data name="SettingsView_LanguageDescription" xml:space="preserve">
+    <value>The preferred language for Chocolatey GUI. Defaults to Windows System Locale.</value>
+  </data>
+  <data name="FilePicker_LogFiles" xml:space="preserve">
+    <value>Log Files</value>
+  </data>
+  <data name="FilePicker_AllFiles" xml:space="preserve">
+    <value>All Files</value>
+  </data>
+  <data name="FilePicker_TextFiles" xml:space="preserve">
+    <value>Text Files</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_LatestVersion" xml:space="preserve">
+    <value>Latest Version</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_CacheLocation_Header" xml:space="preserve">
+    <value>Cache Location</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_CacheLocation_ToolTip" xml:space="preserve">
+    <value>Location for download cache, defaults to %TEMP% or value in chocolatey.config file.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_CacheLocation_BrowseDescription" xml:space="preserve">
+    <value>The location to store any files downloaded by package during installations or upgrades.</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_Browse" xml:space="preserve">
+    <value>Browse</value>
+    <comment>This text is used for both when a user clicks a button supposed to select a file, and when selecting a folder.</comment>
+  </data>
+  <data name="AdvancedChocolateyDialog_IgnoreHttpCache_Header" xml:space="preserve">
+    <value>Ignore HTTP Cache</value>
+  </data>
+  <data name="AdvancedChocolateyDialog_IgnoreHttpCache_ToolTip" xml:space="preserve">
+    <value>Ignore any HTTP caches that have previously been created when querying sources, and create new caches.</value>
+  </data>
+  <data name="RemoteSourceView_Outdated" xml:space="preserve">
+    <value>Out of Date</value>
+  </data>
+  <data name="PackageView_AvailableVersion" xml:space="preserve">
+    <value>Available Version</value>
+  </data>
+  <data name="PackageViewModel_FailedToOpenGallery" xml:space="preserve">
+    <value>Failed to open gallery URL</value>
+  </data>
+  <data name="PackageViewModel_RanIntoOpenGalleryError" xml:space="preserve">
+    <value>Unable to open gallery URL {0} for package {1}, version {2}.
+Error: {3}</value>
+    <comment>{0} = The full URL to the Gallery
+{1} = The Identifier of the package
+{2} = The version of the package
+{3} = The exception message</comment>
+  </data>
+  <data name="Controls_PackagesContextMenuOpenGallery" xml:space="preserve">
+    <value>Open Gallery</value>
+  </data>
+  <data name="Application_OperationOpenGallery" xml:space="preserve">
+    <value>Open the known URL to the Gallery in a new browser tab</value>
   </data>
 </root>

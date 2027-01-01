@@ -13,6 +13,7 @@ using chocolatey;
 using ChocolateyGui.Common.Attributes;
 using ChocolateyGui.Common.Models;
 using ChocolateyGui.Common.Properties;
+using ChocolateyGui.Common.Utilities;
 using Serilog;
 
 namespace ChocolateyGui.Common.Commands
@@ -32,7 +33,7 @@ namespace ChocolateyGui.Common.Commands
 
             if (command != null)
             {
-                Logger.Debug("_ {0}:{1} - Normal Run Mode _".format_with("Chocolatey GUI", command.GetType().Name));
+                Logger.Debug("_ {0}:{1} - Normal Run Mode _".FormatWith("Chocolatey GUI", command.GetType().Name));
                 command.Run(configuration);
             }
         }
@@ -43,14 +44,14 @@ namespace ChocolateyGui.Common.Commands
             var command = commands.Where((c) =>
             {
                 var attributes = c.GetType().GetCustomAttributes(typeof(LocalizedCommandForAttribute), false);
-                return attributes.Cast<LocalizedCommandForAttribute>().Any(attribute => attribute.CommandName.is_equal_to(configuration.CommandName));
+                return attributes.Cast<LocalizedCommandForAttribute>().Any(attribute => attribute.CommandName.IsEqualTo(configuration.CommandName));
             }).FirstOrDefault();
 
             if (command == null)
             {
                 if (!string.IsNullOrWhiteSpace(configuration.CommandName))
                 {
-                    Logger.Error(Resources.Command_NotFoundError.format_with(configuration.CommandName, "chocolateyguicli"));
+                    Logger.Error(TranslationSource.Instance[nameof(Resources.Command_NotFoundError), configuration.CommandName, "chocolateyguicli"]);
                     Environment.Exit(-1);
                 }
             }

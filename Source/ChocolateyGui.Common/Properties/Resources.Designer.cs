@@ -19,7 +19,7 @@ namespace ChocolateyGui.Common.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resources {
@@ -97,6 +97,582 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Advanced Options.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_AdvancedOptions_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_AdvancedOptions_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow Downgrade.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_AllowDowngrade_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_AllowDowngrade_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should an attempt at downgrading be allowed?.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_AllowDowngrade_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_AllowDowngrade_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow Empty Checksums.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_AllowEmptyChecksums_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_AllowEmptyChecksums_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow packages to have empty/missing checksums for downloaded resources from non-secure locations (HTTP, FTP). Using this switch is not recommended if using sources that download resources from the internet. Only overrides the value in the configuration when &apos;On&apos; is specified..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_AllowEmptyChecksums_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_AllowEmptyChecksums_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow Empty Checksums Secure.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_AllowEmptyChecksumsSecure_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_AllowEmptyChecksumsSecure_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow packages to have empty checksums for downloaded resources from secure locations (HTTPS).  Only overrides the value in the configuration when &apos;On&apos; is specified..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_AllowEmptyChecksumsSecure_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_AllowEmptyChecksumsSecure_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply Install Arguments to Dependencies.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ApplyInstallArgumentsToDependencies_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ApplyInstallArgumentsToDependencies_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should install arguments be applied to dependent packages?.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ApplyInstallArgumentsToDependencies_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ApplyInstallArgumentsToDependencies_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply Package Parameters to Dependencies.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ApplyPackageParametersToDependencies_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ApplyPackageParametersToDependencies_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should package parameters be applied to dependent packages?.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ApplyPackageParametersToDependencies_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ApplyPackageParametersToDependencies_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Browse {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Browse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Buttons_Cancel {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Buttons_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Buttons_Install {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Buttons_Install", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The location to store any files downloaded by package during installations or upgrades..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_CacheLocation_BrowseDescription {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_CacheLocation_BrowseDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cache Location.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_CacheLocation_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_CacheLocation_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location for download cache, defaults to %TEMP% or value in chocolatey.config file..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_CacheLocation_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_CacheLocation_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checksum Options.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ChecksumOptions_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ChecksumOptions_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dependency Options.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DependencyOptions_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DependencyOptions_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download Checksum.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksum_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksum_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A user provided checksum for downloaded resources for the package. Overrides the package checksum (if it has one)..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksum_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksum_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download Checksum 64bit.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksum64bit_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksum64bit_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A user provided checksum for 64bit downloaded resources for the package. Overrides the package 64-bit checksum (if it has one)..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksum64bit_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksum64bit_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download Checksum Type.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksumType_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksumType_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A user provided checksum type. Overrides the package checksum type (if it has one). Used in conjunction with Download Checksum..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksumType_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksumType_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download Checksum Type 64bit.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksumType64bit_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksumType64bit_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A user provided checksum for 64bit downloaded resources for the package. Overrides the package 64-bit checksum (if it has one)..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_DownloadChecksumType64bit_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_DownloadChecksumType64bit_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Execution Timeout In Seconds.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ExecutionTimeoutInSeconds_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ExecutionTimeoutInSeconds_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The time to allow a command to finish before timing out. Overrides the default execution timeout in the configuration. &apos;0&apos; for infinite starting in Chocolatey Version 0.10.4..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ExecutionTimeoutInSeconds_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ExecutionTimeoutInSeconds_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Force Dependencies.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ForceDependencies_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ForceDependencies_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Force dependencies to be reinstalled when force installing package(s). Must be used in conjunction with --force..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_ForceDependencies_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_ForceDependencies_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Force x86.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Forcex86_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Forcex86_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Force x86 (32bit) installation on 64 bit systems.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Forcex86_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Forcex86_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore Checksums.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IgnoreChecksums_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IgnoreChecksums_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore checksums provided by the package. Overrides the default feature &apos;checksumFiles&apos; if it is set to &apos;True&apos;. Only overrides the value in the configuration when &apos;On&apos; is specified..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IgnoreChecksums_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IgnoreChecksums_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore Dependencies.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IgnoreDependencies_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IgnoreDependencies_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore dependencies when installing package(s)..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IgnoreDependencies_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IgnoreDependencies_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore HTTP Cache.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IgnoreHttpCache_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IgnoreHttpCache_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignore any HTTP caches that have previously been created when querying sources, and create new caches..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IgnoreHttpCache_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IgnoreHttpCache_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include PreRelease?.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IncludePreRelease_Content {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IncludePreRelease_Content", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include prerelease package in the version list.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_IncludePreRelease_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_IncludePreRelease_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Arguments.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_InstallArguments_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_InstallArguments_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Arguments to pass to the native installer in the package.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_InstallArguments_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_InstallArguments_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Latest Version.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_LatestVersion {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_LatestVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log File.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_LogFile_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_LogFile_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File to output to in addition to regular loggers..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_LogFile_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_LogFile_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not Silent.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_NotSilent_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_NotSilent_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not install this silently..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_NotSilent_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_NotSilent_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Off {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Off", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_On {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_On", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Override Arguments.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_OverrideArguments_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_OverrideArguments_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Should install arguments be used exclusively without appending to current package passed arguments?.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_OverrideArguments_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_OverrideArguments_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Package Parameters.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_PackageParameters_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_PackageParameters_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameters to pass to the package.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_PackageParameters_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_PackageParameters_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PreRelease.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_PreRelease_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_PreRelease_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include Prereleases?.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_PreRelease_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_PreRelease_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Require Checksums.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_RequireChecksums_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_RequireChecksums_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Requires packages to have checksums for downloaded resources (both non-secure and secure)..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_RequireChecksums_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_RequireChecksums_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip PowerShell.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_SkipPowerShell_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_SkipPowerShell_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do not run chocolateyInstall.ps1..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_SkipPowerShell_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_SkipPowerShell_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Options.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Title_Install {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Title_Install", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Version_Header {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Version_Header", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a valid version number, such as 1.2.3..
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Version_Invalid {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Version_Invalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A specific version to install.
+        /// </summary>
+        public static string AdvancedChocolateyDialog_Version_ToolTip {
+            get {
+                return ResourceManager.GetString("AdvancedChocolateyDialog_Version_ToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Could not locate any instances of contract {0}.
         /// </summary>
         public static string Application_ContainerError {
@@ -115,11 +691,96 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Install the most recent package version.
+        /// </summary>
+        public static string Application_OperationInstall {
+            get {
+                return ResourceManager.GetString("Application_OperationInstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This operation is not available due to the global setting of:
+        ///
+        ///backgroundServiceAllowedCommands configuration option
+        ///
+        ///Please contact your System Administrator to enable this operation..
+        /// </summary>
+        public static string Application_OperationNotAllowed {
+            get {
+                return ResourceManager.GetString("Application_OperationNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the known URL to the Gallery in a new browser tab.
+        /// </summary>
+        public static string Application_OperationOpenGallery {
+            get {
+                return ResourceManager.GetString("Application_OperationOpenGallery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pin package to currently installed package version.
+        /// </summary>
+        public static string Application_OperationPin {
+            get {
+                return ResourceManager.GetString("Application_OperationPin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reinstall the most recent package version.
+        /// </summary>
+        public static string Application_OperationReinstall {
+            get {
+                return ResourceManager.GetString("Application_OperationReinstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uninstall the currently installed package version.
+        /// </summary>
+        public static string Application_OperationUninstall {
+            get {
+                return ResourceManager.GetString("Application_OperationUninstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unpin from the currently installed package version.
+        /// </summary>
+        public static string Application_OperationUnpin {
+            get {
+                return ResourceManager.GetString("Application_OperationUnpin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upgrade the currently installed package version.
+        /// </summary>
+        public static string Application_OperationUpgrade {
+            get {
+                return ResourceManager.GetString("Application_OperationUpgrade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unable to serialize Outdated Packages Cache file..
         /// </summary>
         public static string Application_OutdatedPackagesError {
             get {
                 return ResourceManager.GetString("Application_OutdatedPackagesError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There was an error attempting to read the contents of the .arguments file for version {0} of package &apos;{1}&apos;.  See log file for more information..
+        /// </summary>
+        public static string Application_PackageArgumentsError {
+            get {
+                return ResourceManager.GetString("Application_PackageArgumentsError", resourceCulture);
             }
         }
         
@@ -183,6 +844,195 @@ namespace ChocolateyGui.Common.Properties {
         public static string ChocolateyDialog_OK {
             get {
                 return ResourceManager.GetString("ChocolateyDialog_OK", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Allow Non Admin Access to Settings.
+        /// </summary>
+        public static string ChocolateyGUI_AllowNonAdminAccessToSettingsTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_AllowNonAdminAccessToSettingsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Source Name.
+        /// </summary>
+        public static string ChocolateyGUI_DefaultSourceNameTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_DefaultSourceNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default to Dark Mode.
+        /// </summary>
+        public static string ChocolateyGUI_DefaultToDarkModeTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_DefaultToDarkModeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default to Tile View for Local Sources.
+        /// </summary>
+        public static string ChocolateyGUI_DefaultToTileViewForLocalSourceTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_DefaultToTileViewForLocalSourceTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default to Tile View for Remote Sources.
+        /// </summary>
+        public static string ChocolateyGUI_DefaultToTileViewForRemoteSourceTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_DefaultToTileViewForRemoteSourceTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exclude Installed Packages.
+        /// </summary>
+        public static string ChocolateyGUI_ExcludeInstalledPackagesTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_ExcludeInstalledPackagesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide All Remote Chocolatey Sources.
+        /// </summary>
+        public static string ChocolateyGUI_HideAllRemoteChocolateySourcesTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_HideAllRemoteChocolateySourcesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide Package Download Count.
+        /// </summary>
+        public static string ChocolateyGUI_HidePackageDownloadCountTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_HidePackageDownloadCountTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide This PC Source.
+        /// </summary>
+        public static string ChocolateyGUI_HideThisPCSourceTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_HideThisPCSourceTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of Package Versions for Selection.
+        /// </summary>
+        public static string ChocolateyGUI_NumberOfPackageVersionsForSelectionTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_NumberOfPackageVersionsForSelectionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outdated Packages Cache Duration in Minutes.
+        /// </summary>
+        public static string ChocolateyGUI_OutdatedPackagesCacheDurationInMinutesTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_OutdatedPackagesCacheDurationInMinutesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prevent All Package Icon Downloads.
+        /// </summary>
+        public static string ChocolateyGUI_PreventAllPackageIconDownloadsTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_PreventAllPackageIconDownloadsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prevent Automated Outdated Packages Check.
+        /// </summary>
+        public static string ChocolateyGUI_PreventAutomatedOutdatedPackagesCheckTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_PreventAutomatedOutdatedPackagesCheckTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prevent Preload.
+        /// </summary>
+        public static string ChocolateyGUI_PreventPreloadTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_PreventPreloadTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prevent Usage of Upgrade All Button.
+        /// </summary>
+        public static string ChocolateyGUI_PreventUsageOfUpdateAllButtonTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_PreventUsageOfUpdateAllButtonTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Additional Package Information.
+        /// </summary>
+        public static string ChocolateyGUI_ShowAdditionalPackageInformationTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_ShowAdditionalPackageInformationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Aggregated Source View.
+        /// </summary>
+        public static string ChocolateyGUI_ShowAggregatedSourceViewTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_ShowAggregatedSourceViewTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Console Output.
+        /// </summary>
+        public static string ChocolateyGUI_ShowConsoleOutputTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_ShowConsoleOutputTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip Modal Dialog Confirmation.
+        /// </summary>
+        public static string ChocolateyGUI_SkipModalDialogConfirmationTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_SkipModalDialogConfirmationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Delayed Search.
+        /// </summary>
+        public static string ChocolateyGUI_UseDelayedSearchTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_UseDelayedSearchTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Keyboard Bindings.
+        /// </summary>
+        public static string ChocolateyGUI_UseKeyboardBindingsTitle {
+            get {
+                return ResourceManager.GetString("ChocolateyGUI_UseKeyboardBindingsTitle", resourceCulture);
             }
         }
         
@@ -273,7 +1123,7 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to update package &quot;{0}&quot;.
+        ///   Looks up a localized string similar to Failed to upgrade package &quot;{0}&quot;.
         ///Error: {1}{2}.
         /// </summary>
         public static string ChocolateyRemotePackageService_UpdateFailedMessage {
@@ -283,7 +1133,7 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to update package..
+        ///   Looks up a localized string similar to Failed to upgrade package..
         /// </summary>
         public static string ChocolateyRemotePackageService_UpdateFailedTitle {
             get {
@@ -611,7 +1461,16 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pin (Ignore Updates).
+        ///   Looks up a localized string similar to Open Gallery.
+        /// </summary>
+        public static string Controls_PackagesContextMenuOpenGallery {
+            get {
+                return ResourceManager.GetString("Controls_PackagesContextMenuOpenGallery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pin (Ignore Upgrades).
         /// </summary>
         public static string Controls_PackagesContextMenuPin {
             get {
@@ -647,11 +1506,20 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update.
+        ///   Looks up a localized string similar to Upgrade.
         /// </summary>
         public static string Controls_PackagesContextMenuUpdate {
             get {
                 return ResourceManager.GetString("Controls_PackagesContextMenuUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This action will remove the &apos;{0}&apos; source from both Chocolatey and Chocolatey GUI.  Are you sure you want to proceed (this action cannot be undone)?.
+        /// </summary>
+        public static string Dialog_AreYourSureRemoveSourceMessage {
+            get {
+                return ResourceManager.GetString("Dialog_AreYourSureRemoveSourceMessage", resourceCulture);
             }
         }
         
@@ -665,11 +1533,20 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This action will delete the file containing the list of outdated packages for this computer.  Are you sure you want to proceed (this action cannot be undone)?.
+        ///   Looks up a localized string similar to This action will delete the files containing the list of outdated packages for this computer.  Are you sure you want to proceed (this action cannot be undone)?.
         /// </summary>
         public static string Dialog_AreYouSureOutdatedPackagesMessage {
             get {
                 return ResourceManager.GetString("Dialog_AreYouSureOutdatedPackagesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This action will attempt to reinstall the &apos;{0}&apos; package.  Are you sure you want to proceed?.
+        /// </summary>
+        public static string Dialog_AreYouSureReinstallMessage {
+            get {
+                return ResourceManager.GetString("Dialog_AreYouSureReinstallMessage", resourceCulture);
             }
         }
         
@@ -679,6 +1556,24 @@ namespace ChocolateyGui.Common.Properties {
         public static string Dialog_AreYouSureTitle {
             get {
                 return ResourceManager.GetString("Dialog_AreYouSureTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This action will attempt to uninstall the &apos;{0}&apos; package. Are you sure you want to proceed?.
+        /// </summary>
+        public static string Dialog_AreYouSureUninstallMessage {
+            get {
+                return ResourceManager.GetString("Dialog_AreYouSureUninstallMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This action, depending on the number of currently outdated packages, may take a long time to complete. Are you sure that you want to continue?.
+        /// </summary>
+        public static string Dialog_AreYouSureUpdateAllMessage {
+            get {
+                return ResourceManager.GetString("Dialog_AreYouSureUpdateAllMessage", resourceCulture);
             }
         }
         
@@ -863,6 +1758,33 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All Files.
+        /// </summary>
+        public static string FilePicker_AllFiles {
+            get {
+                return ResourceManager.GetString("FilePicker_AllFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log Files.
+        /// </summary>
+        public static string FilePicker_LogFiles {
+            get {
+                return ResourceManager.GetString("FilePicker_LogFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text Files.
+        /// </summary>
+        public static string FilePicker_TextFiles {
+            get {
+                return ResourceManager.GetString("FilePicker_TextFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You may not have the appropriate permissions to perform this action..
         /// </summary>
         public static string General_UnauthorisedException_Description {
@@ -935,11 +1857,20 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update All.
+        ///   Looks up a localized string similar to Upgrade All.
         /// </summary>
         public static string LocalSourceView_ButtonUpdateAll {
             get {
                 return ResourceManager.GetString("LocalSourceView_ButtonUpdateAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No packages need to be upgraded.
+        /// </summary>
+        public static string LocalSourceView_ButtonUpdateAllDisabled {
+            get {
+                return ResourceManager.GetString("LocalSourceView_ButtonUpdateAllDisabled", resourceCulture);
             }
         }
         
@@ -953,7 +1884,7 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show Only Packages with Updates.
+        ///   Looks up a localized string similar to Show Only Packages with Upgrades.
         /// </summary>
         public static string LocalSourceView_CheckboxPkgsWithUpdates {
             get {
@@ -1034,15 +1965,6 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Installed Side by Side with another version of the same package..
-        /// </summary>
-        public static string LocalSourceView_ToolTip_InstalledSideBySide {
-            get {
-                return ResourceManager.GetString("LocalSourceView_ToolTip_InstalledSideBySide", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Pinned.
         /// </summary>
         public static string LocalSourceView_ToolTip_Pinned {
@@ -1070,6 +1992,15 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All the currently installed packages have been exported to {0}.
+        /// </summary>
+        public static string LocalSourceViewModel_ExportComplete {
+            get {
+                return ResourceManager.GetString("LocalSourceViewModel_ExportComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fetching packages....
         /// </summary>
         public static string LocalSourceViewModel_FetchingPackages {
@@ -1088,11 +2019,20 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There&apos;s an update available for Chocolatey..
+        ///   Looks up a localized string similar to There&apos;s an upgrade available for Chocolatey..
         /// </summary>
         public static string LocalSourceViewModel_UpdateAvailableForChocolatey {
             get {
                 return ResourceManager.GetString("LocalSourceViewModel_UpdateAvailableForChocolatey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to [REDACTED ARGUMENT].
+        /// </summary>
+        public static string PackageArgumentService_RedactedArgument {
+            get {
+                return ResourceManager.GetString("PackageArgumentService_RedactedArgument", resourceCulture);
             }
         }
         
@@ -1142,6 +2082,15 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Available Version.
+        /// </summary>
+        public static string PackageView_AvailableVersion {
+            get {
+                return ResourceManager.GetString("PackageView_AvailableVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Install.
         /// </summary>
         public static string PackageView_ButtonInstall {
@@ -1151,7 +2100,16 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Pin (Ignore Updates).
+        ///   Looks up a localized string similar to View Package Arguments.
+        /// </summary>
+        public static string PackageView_ButtonPackageArguments {
+            get {
+                return ResourceManager.GetString("PackageView_ButtonPackageArguments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pin (Ignore Upgrades).
         /// </summary>
         public static string PackageView_ButtonPin {
             get {
@@ -1187,7 +2145,7 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Update.
+        ///   Looks up a localized string similar to Upgrade.
         /// </summary>
         public static string PackageView_ButtonUpdate {
             get {
@@ -1228,6 +2186,15 @@ namespace ChocolateyGui.Common.Properties {
         public static string PackageView_Gallery {
             get {
                 return ResourceManager.GetString("PackageView_Gallery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Install Advanced.
+        /// </summary>
+        public static string PackageView_InstallAdvanced {
+            get {
+                return ResourceManager.GetString("PackageView_InstallAdvanced", resourceCulture);
             }
         }
         
@@ -1322,11 +2289,29 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Version.
+        ///   Looks up a localized string similar to Unable to locate .arguments file for version {0} of package &apos;{1}&apos;.
+        /// </summary>
+        public static string PackageView_UnableToFindArgumentsFile {
+            get {
+                return ResourceManager.GetString("PackageView_UnableToFindArgumentsFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Installed Version.
         /// </summary>
         public static string PackageView_Version {
             get {
                 return ResourceManager.GetString("PackageView_Version", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arguments for the Package {0}.
+        /// </summary>
+        public static string PackageViewModel_ArgumentsForPackageFormat {
+            get {
+                return ResourceManager.GetString("PackageViewModel_ArgumentsForPackageFormat", resourceCulture);
             }
         }
         
@@ -1345,6 +2330,15 @@ namespace ChocolateyGui.Common.Properties {
         public static string PackageViewModel_FailedToInstall {
             get {
                 return ResourceManager.GetString("PackageViewModel_FailedToInstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to open gallery URL.
+        /// </summary>
+        public static string PackageViewModel_FailedToOpenGallery {
+            get {
+                return ResourceManager.GetString("PackageViewModel_FailedToOpenGallery", resourceCulture);
             }
         }
         
@@ -1385,7 +2379,7 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Failed to Update.
+        ///   Looks up a localized string similar to Failed to Upgrade.
         /// </summary>
         public static string PackageViewModel_FailedToUpdate {
             get {
@@ -1412,6 +2406,15 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to There are no Persisted Arguments available for this package!.
+        /// </summary>
+        public static string PackageViewModel_NoArgumentsAvailableForPackage {
+            get {
+                return ResourceManager.GetString("PackageViewModel_NoArgumentsAvailableForPackage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pinning package.
         /// </summary>
         public static string PackageViewModel_PinningPackage {
@@ -1427,6 +2430,16 @@ namespace ChocolateyGui.Common.Properties {
         public static string PackageViewModel_RanIntoInstallError {
             get {
                 return ResourceManager.GetString("PackageViewModel_RanIntoInstallError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unable to open gallery URL {0} for package {1}, version {2}.
+        ///Error: {3}.
+        /// </summary>
+        public static string PackageViewModel_RanIntoOpenGalleryError {
+            get {
+                return ResourceManager.GetString("PackageViewModel_RanIntoOpenGalleryError", resourceCulture);
             }
         }
         
@@ -1580,7 +2593,7 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go Back a Page.
+        ///   Looks up a localized string similar to Back.
         /// </summary>
         public static string RemoteSourceView_ButtonGoBackAPage {
             get {
@@ -1598,7 +2611,7 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Go to First Page.
+        ///   Looks up a localized string similar to First.
         /// </summary>
         public static string RemoteSourceView_ButtonGotoFirstPage {
             get {
@@ -1675,6 +2688,15 @@ namespace ChocolateyGui.Common.Properties {
         public static string RemoteSourceView_Downloads {
             get {
                 return ResourceManager.GetString("RemoteSourceView_Downloads", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Out of Date.
+        /// </summary>
+        public static string RemoteSourceView_Outdated {
+            get {
+                return ResourceManager.GetString("RemoteSourceView_Outdated", resourceCulture);
             }
         }
         
@@ -1756,6 +2778,42 @@ namespace ChocolateyGui.Common.Properties {
         public static string RemoteSourceView_SearchNoPackagesFoundHeading {
             get {
                 return ResourceManager.GetString("RemoteSourceView_SearchNoPackagesFoundHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to the Previous Page.
+        /// </summary>
+        public static string RemoteSourceView_TooltipGoBackAPage {
+            get {
+                return ResourceManager.GetString("RemoteSourceView_TooltipGoBackAPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to the Next Page.
+        /// </summary>
+        public static string RemoteSourceView_TooltipGoForwardAPage {
+            get {
+                return ResourceManager.GetString("RemoteSourceView_TooltipGoForwardAPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to the First Page.
+        /// </summary>
+        public static string RemoteSourceView_TooltipGotoFirstPage {
+            get {
+                return ResourceManager.GetString("RemoteSourceView_TooltipGotoFirstPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go to the Last Page.
+        /// </summary>
+        public static string RemoteSourceView_TooltipGotoLastPage {
+            get {
+                return ResourceManager.GetString("RemoteSourceView_TooltipGotoLastPage", resourceCulture);
             }
         }
         
@@ -1923,6 +2981,24 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The name of the source which should be shown by default when opening application. NOTE: This configuration setting will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed..
+        /// </summary>
+        public static string SettingsView_ConfigDefaultSourceName {
+            get {
+                return ResourceManager.GetString("SettingsView_ConfigDefaultSourceName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Original Name for this Configuration: &apos;{0}&apos;.
+        /// </summary>
+        public static string SettingsView_ConfigNameFormat {
+            get {
+                return ResourceManager.GetString("SettingsView_ConfigNameFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Default timeout for outdated packages to be cached.  Default is 60 minutes..
         /// </summary>
         public static string SettingsView_ConfigOutdatedPackagesCacheDurationInMinutesDescription {
@@ -1937,6 +3013,33 @@ namespace ChocolateyGui.Common.Properties {
         public static string SettingsView_Features {
             get {
                 return ResourceManager.GetString("SettingsView_Features", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Original Title for this Feature: &apos;{0}&apos;.
+        /// </summary>
+        public static string SettingsView_FeatureTitleFormat {
+            get {
+                return ResourceManager.GetString("SettingsView_FeatureTitleFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language.
+        /// </summary>
+        public static string SettingsView_Language {
+            get {
+                return ResourceManager.GetString("SettingsView_Language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The preferred language for Chocolatey GUI. Defaults to Windows System Locale..
+        /// </summary>
+        public static string SettingsView_LanguageDescription {
+            get {
+                return ResourceManager.GetString("SettingsView_LanguageDescription", resourceCulture);
             }
         }
         
@@ -2009,6 +3112,15 @@ namespace ChocolateyGui.Common.Properties {
         public static string SettingsView_PurgeOutdatedPackagesCache {
             get {
                 return ResourceManager.GetString("SettingsView_PurgeOutdatedPackagesCache", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search....
+        /// </summary>
+        public static string SettingsView_SearchWatermark {
+            get {
+                return ResourceManager.GetString("SettingsView_SearchWatermark", resourceCulture);
             }
         }
         
@@ -2202,6 +3314,15 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Default to dark mode. It is still possible to switch during use..
+        /// </summary>
+        public static string SettingsView_ToggleDefaultToDarkMode {
+            get {
+                return ResourceManager.GetString("SettingsView_ToggleDefaultToDarkMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exclude installed packages.
         /// </summary>
         public static string SettingsView_ToggleExcludeInstalledPackages {
@@ -2220,11 +3341,38 @@ namespace ChocolateyGui.Common.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Controls whether or not remote sources (for example the Chocolatey Community Repository) are displayed in Chocolatey GUI.  Enabling this feature makes Chocolatey GUI a read-only application, that will only show the currently installed packages.  NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed..
+        /// </summary>
+        public static string SettingsView_ToggleHideAllRemoteChocolateySources {
+            get {
+                return ResourceManager.GetString("SettingsView_ToggleHideAllRemoteChocolateySources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Controls whether or not the This PC source is displayed in Chocolatey GUI.  Enabling this feature means that Chocolatey GUI will no longer show a list of all the currently installed packages on the machine.  NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed..
+        /// </summary>
+        public static string SettingsView_ToggleHideThisPCSourceDescription {
+            get {
+                return ResourceManager.GetString("SettingsView_ToggleHideThisPCSourceDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Allows control over whether package download count is displayed on remote source views..
         /// </summary>
         public static string SettingsView_TogglePackageDownloadCountDescription {
             get {
                 return ResourceManager.GetString("SettingsView_TogglePackageDownloadCountDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prevents the download of the icon for all package. NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed..
+        /// </summary>
+        public static string SettingsView_TogglePreventAllPackageIconDownloads {
+            get {
+                return ResourceManager.GetString("SettingsView_TogglePreventAllPackageIconDownloads", resourceCulture);
             }
         }
         
@@ -2243,6 +3391,15 @@ namespace ChocolateyGui.Common.Properties {
         public static string SettingsView_TogglePreventPreloadDescription {
             get {
                 return ResourceManager.GetString("SettingsView_TogglePreventPreloadDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prevents the ability for user to use the Upgrade All button. NOTE: This feature will only work with Chocolatey for Business and the Chocolatey GUI licensed extension installed..
+        /// </summary>
+        public static string SettingsView_TogglePreventUsageOfUpdateAllButtonDescription {
+            get {
+                return ResourceManager.GetString("SettingsView_TogglePreventUsageOfUpdateAllButtonDescription", resourceCulture);
             }
         }
         
@@ -2270,6 +3427,15 @@ namespace ChocolateyGui.Common.Properties {
         public static string SettingsView_ToggleShowConsoleOutputDescription {
             get {
                 return ResourceManager.GetString("SettingsView_ToggleShowConsoleOutputDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip modal dialog confirmations when performing potentially destructive actions..
+        /// </summary>
+        public static string SettingsView_ToggleSkipModalDialogConfirmationDescription {
+            get {
+                return ResourceManager.GetString("SettingsView_ToggleSkipModalDialogConfirmationDescription", resourceCulture);
             }
         }
         

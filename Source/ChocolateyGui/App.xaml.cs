@@ -6,13 +6,19 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
+using System.Globalization;
+using System.IO;
 using System.Reflection;
 using System.Windows;
 using Autofac;
-using chocolatey;
-using chocolatey.infrastructure.registration;
+using ChocolateyGui.Common.Enums;
 using ChocolateyGui.Common.Services;
+using ChocolateyGui.Common.Startup;
+using ChocolateyGui.Common.Utilities;
 using ChocolateyGui.Common.Windows;
+using ChocolateyGui.Common.Windows.Startup;
+using ChocolateyGui.Common.Windows.Theming;
+using ChocolateyGui.Common.Windows.Utilities;
 
 namespace ChocolateyGui
 {
@@ -21,45 +27,69 @@ namespace ChocolateyGui
     /// </summary>
     public partial class App
     {
-        private static readonly App _application = new App();
+        private static readonly TranslationSource _translationSource = TranslationSource.Instance;
 
         #region DupFinder Exclusion
         public App()
         {
+#if DEBUG
+            DebugInstallEnvironment.RedirectChocolateyInstallForDebugging();
+#endif
+
             AppDomain.CurrentDomain.AssemblyResolve += (sender, args) =>
             {
                 var requestedAssembly = new AssemblyName(args.Name);
 
-#if FORCE_CHOCOLATEY_OFFICIAL_KEY
-                var chocolateyGuiPublicKey = Bootstrapper.OfficialChocolateyPublicKey;
-#else
-                var chocolateyGuiPublicKey = Bootstrapper.UnofficialChocolateyPublicKey;
-#endif
-
                 try
                 {
-                    if (requestedAssembly.get_public_key_token().is_equal_to(chocolateyGuiPublicKey)
-                        && requestedAssembly.Name.is_equal_to(Bootstrapper.ChocolateyGuiCommonAssemblySimpleName))
+                    if (string.Equals(requestedAssembly.Name, "chocolatey", StringComparison.OrdinalIgnoreCase))
                     {
-                        return AssemblyResolution.resolve_or_load_assembly(
-                            Bootstrapper.ChocolateyGuiCommonAssemblySimpleName,
-                            requestedAssembly.get_public_key_token(),
-                            Bootstrapper.ChocolateyGuiCommonAssemblyLocation).UnderlyingType;
+                        var installDir = Environment.GetEnvironmentVariable("ChocolateyInstall");
+                        if (string.IsNullOrEmpty(installDir))
+                        {
+                            var rootDrive = Path.GetPathRoot(Assembly.GetExecutingAssembly().Location);
+                            if (string.IsNullOrEmpty(rootDrive))
+                            {
+                                return null; // TODO: Maybe return the chocolatey.dll file instead?
+                            }
+
+                            installDir = Path.Combine(rootDrive, "ProgramData", "chocolatey");
+                        }
+
+                        var assemblyLocation = Path.Combine(installDir, "choco.exe");
+
+                        return AssemblyResolver.ResolveOrLoadAssembly("choco", string.Empty, assemblyLocation);
                     }
 
-                    if (requestedAssembly.get_public_key_token().is_equal_to(chocolateyGuiPublicKey)
-                        && requestedAssembly.Name.is_equal_to(Bootstrapper.ChocolateyGuiCommonWindowsAssemblySimpleName))
+#if FORCE_CHOCOLATEY_OFFICIAL_KEY
+                    var chocolateyGuiPublicKey = Bootstrapper.OfficialChocolateyGuiPublicKey;
+#else
+                    var chocolateyGuiPublicKey = Bootstrapper.UnofficialChocolateyGuiPublicKey;
+#endif
+
+                    if (AssemblyResolver.DoesPublicKeyTokenMatch(requestedAssembly, chocolateyGuiPublicKey)
+                        && string.Equals(requestedAssembly.Name, Bootstrapper.ChocolateyGuiCommonAssemblySimpleName, StringComparison.OrdinalIgnoreCase))
                     {
-                        return AssemblyResolution.resolve_or_load_assembly(
+                        return AssemblyResolver.ResolveOrLoadAssembly(
+                            Bootstrapper.ChocolateyGuiCommonAssemblySimpleName,
+                            AssemblyResolver.GetPublicKeyToken(requestedAssembly),
+                            Bootstrapper.ChocolateyGuiCommonAssemblyLocation);
+                    }
+
+                    if (AssemblyResolver.DoesPublicKeyTokenMatch(requestedAssembly, chocolateyGuiPublicKey)
+                        && string.Equals(requestedAssembly.Name, Bootstrapper.ChocolateyGuiCommonWindowsAssemblySimpleName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return AssemblyResolver.ResolveOrLoadAssembly(
                             Bootstrapper.ChocolateyGuiCommonWindowsAssemblySimpleName,
-                            requestedAssembly.get_public_key_token(),
-                            Bootstrapper.ChocolateyGuiCommonWindowsAssemblyLocation).UnderlyingType;
+                            AssemblyResolver.GetPublicKeyToken(requestedAssembly),
+                            Bootstrapper.ChocolateyGuiCommonWindowsAssemblyLocation);
                     }
                 }
                 catch (Exception ex)
                 {
+                    // TODO: Possibly make these values translatable, do not use Resources directly, instead Use L(nameof(Resources.KEY_NAME));
                     var errorMessage = string.Format("Unable to load Chocolatey GUI assembly. {0}", ex.Message);
-                    MessageBox.Show(errorMessage);
+                    ChocolateyMessageBox.Show(errorMessage);
                     throw new ApplicationException(errorMessage);
                 }
 
@@ -72,28 +102,46 @@ namespace ChocolateyGui
 
         internal static SplashScreen SplashScreen { get; set; }
 
-        [STAThread]
-        public static void Main(string[] args)
+        /// <inheritdoc />
+        protected override void OnStartup(StartupEventArgs e)
         {
-            var splashScreenService = Bootstrapper.Container.Resolve<ISplashScreenService>();
-            splashScreenService.Show();
+            base.OnStartup(e);
 
-            _application.InitializeComponent();
+            ThemeAssist.BundledTheme.Generate("ChocolateyGui");
 
-            try
+            var configService = Bootstrapper.Container.Resolve<IConfigService>();
+            var effectiveConfiguration = configService.GetEffectiveConfiguration();
+
+            ThemeMode themeMode;
+            if (effectiveConfiguration.DefaultToDarkMode == null)
             {
-                _application.Run();
+                themeMode = ThemeMode.WindowsDefault;
             }
-            catch (Exception ex)
+            else if (effectiveConfiguration.DefaultToDarkMode.Value)
             {
-                if (Bootstrapper.IsExiting)
-                {
-                    Bootstrapper.Logger.Error(ex, Common.Properties.Resources.Command_GeneralError);
-                    return;
-                }
-
-                throw;
+                themeMode = ThemeMode.Dark;
             }
+            else
+            {
+                themeMode = ThemeMode.Light;
+            }
+
+            if (string.IsNullOrEmpty(effectiveConfiguration.UseLanguage))
+            {
+                Internationalization.Initialize();
+                configService.SetConfigValue(nameof(effectiveConfiguration.UseLanguage), CultureInfo.CurrentCulture.Name);
+            }
+            else
+            {
+                Internationalization.UpdateLanguage(effectiveConfiguration.UseLanguage);
+            }
+
+            ThemeAssist.BundledTheme.SyncTheme(themeMode);
+        }
+
+        private static string L(string key)
+        {
+            return _translationSource[key];
         }
     }
 }

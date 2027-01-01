@@ -15,21 +15,20 @@ using System.Windows.Media;
 using Caliburn.Micro;
 using ChocolateyGui.Common.Models;
 using ChocolateyGui.Common.Models.Messages;
-using ChocolateyGui.Common.Properties;
 using ChocolateyGui.Common.Services;
 using ChocolateyGui.Common.ViewModels;
 using ChocolateyGui.Common.Windows.Services;
 
 namespace ChocolateyGui.Common.Windows.ViewModels
 {
-    public sealed class SourcesViewModel : Conductor<ISourceViewModelBase>.Collection.OneActive, IHandleWithTask<SourcesUpdatedMessage>
+    public class SourcesViewModel : Conductor<ISourceViewModelBase>.Collection.OneActive, IHandleWithTask<SourcesUpdatedMessage>
     {
         private readonly IChocolateyService _packageService;
         private readonly CreateRemove _remoteSourceVmFactory;
         private readonly IConfigService _configService;
         private readonly IImageService _imageService;
         private readonly IVersionService _versionService;
-
+        private readonly Func<string, LocalSourceViewModel> _localSourceVmFactory;
         private bool _firstLoad = true;
 
         public SourcesViewModel(
@@ -46,6 +45,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             _imageService = imageService;
             _versionService = versionService;
             _remoteSourceVmFactory = remoteSourceVmFactory;
+            _localSourceVmFactory = localSourceVmFactory;
 
             if (localSourceVmFactory == null)
             {
@@ -56,12 +56,6 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             {
                 throw new ArgumentNullException(nameof(remoteSourceVmFactory));
             }
-
-            Items.Add(localSourceVmFactory(Resources.Resources_ThisPC));
-
-#pragma warning disable 4014
-            LoadSources();
-#pragma warning restore 4014
 
             eventAggregator.Subscribe(this);
         }
@@ -83,7 +77,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             get { return _versionService.DisplayVersion; }
         }
 
-        public async Task LoadSources()
+        public virtual async Task LoadSources()
         {
             var oldItems = Items.Skip(1).Cast<ISourceViewModelBase>().ToList();
 
@@ -104,10 +98,10 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             await Execute.OnUIThreadAsync(
                 () =>
                     {
-                        ActivateItem(Items[0]);
-
                         Items.RemoveRange(oldItems);
                         Items.AddRange(vms);
+
+                        ActivateItem(Items[0]);
                     });
         }
 
@@ -124,7 +118,9 @@ namespace ChocolateyGui.Common.Windows.ViewModels
 
             if (_firstLoad)
             {
-                ActivateItem(Items[0]);
+                Items.Add(_localSourceVmFactory("[Resources_ThisPC]"));
+
+                _ = LoadSources();
                 _firstLoad = false;
             }
         }

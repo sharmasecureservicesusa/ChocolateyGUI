@@ -6,7 +6,6 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
@@ -14,6 +13,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Data;
 using AutoMapper;
 using Caliburn.Micro;
 using ChocolateyGui.Common.Enums;
@@ -21,20 +21,23 @@ using ChocolateyGui.Common.Models;
 using ChocolateyGui.Common.Models.Messages;
 using ChocolateyGui.Common.Properties;
 using ChocolateyGui.Common.Services;
+using ChocolateyGui.Common.Utilities;
 using ChocolateyGui.Common.ViewModels;
 using ChocolateyGui.Common.ViewModels.Items;
 using ChocolateyGui.Common.Windows.Services;
+using ChocolateyGui.Common.Windows.Utilities;
 using ChocolateyGui.Common.Windows.Utilities.Extensions;
-using NuGet;
+using NuGet.Packaging;
 using Serilog;
 using ILogger = Serilog.ILogger;
 
 namespace ChocolateyGui.Common.Windows.ViewModels
 {
-    public sealed class RemoteSourceViewModel : Screen, ISourceViewModelBase
+    public sealed class RemoteSourceViewModel : ViewModelScreen, ISourceViewModelBase
     {
         private static readonly ILogger Logger = Log.ForContext<RemoteSourceViewModel>();
         private readonly IChocolateyService _chocolateyPackageService;
+        private readonly IDialogService _dialogService;
         private readonly IProgressService _progressService;
         private readonly IChocolateyGuiCacheService _chocolateyGuiCacheService;
         private readonly IConfigService _configService;
@@ -50,23 +53,29 @@ namespace ChocolateyGui.Common.Windows.ViewModels
         private int _pageCount = 1;
         private int _pageSize = 50;
         private string _searchQuery;
-        private string _sortSelection = Resources.RemoteSourceViewModel_SortSelectionPopularity;
+        private string _sortSelection;
+        private string _sortSelectionName;
         private ListViewMode _listViewMode;
         private bool _showAdditionalPackageInformation;
+        private string _resourceId;
 
         private IDisposable _searchQuerySubscription;
 
         public RemoteSourceViewModel(
             IChocolateyService chocolateyPackageService,
+            IDialogService dialogService,
             IProgressService progressService,
             IChocolateyGuiCacheService chocolateyGuiCacheService,
             IConfigService configService,
             IEventAggregator eventAggregator,
             ChocolateySource source,
-            IMapper mapper)
+            IMapper mapper,
+            TranslationSource translator)
+            : base(translator)
         {
             Source = source;
             _chocolateyPackageService = chocolateyPackageService;
+            _dialogService = dialogService;
             _progressService = progressService;
             _chocolateyGuiCacheService = chocolateyGuiCacheService;
             _configService = configService;
@@ -74,7 +83,21 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             _mapper = mapper;
 
             Packages = new ObservableCollection<IPackageViewModel>();
-            DisplayName = source.Id;
+            PackageSource = CollectionViewSource.GetDefaultView(Packages);
+
+            if (source.Id[0] == '[' && source.Id[source.Id.Length - 1] == ']')
+            {
+                _resourceId = source.Id.Trim('[', ']');
+                DisplayName = translator[_resourceId];
+                translator.PropertyChanged += (sender, e) =>
+                {
+                    DisplayName = translator[_resourceId];
+                };
+            }
+            else
+            {
+                DisplayName = source.Id;
+            }
 
             if (eventAggregator == null)
             {
@@ -82,6 +105,10 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             }
 
             _eventAggregator.Subscribe(this);
+
+            AddSortOptions();
+
+            SortSelection = L(nameof(Resources.RemoteSourceViewModel_SortSelectionPopularity));
         }
 
         public bool HasLoaded
@@ -115,6 +142,8 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             get { return _packageViewModels; }
             set { this.SetPropertyValue(ref _packageViewModels, value); }
         }
+
+        public ICollectionView PackageSource { get; }
 
         public int CurrentPage
         {
@@ -158,16 +187,22 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             set { this.SetPropertyValue(ref _searchQuery, value); }
         }
 
-        public IReadOnlyList<string> SortOptions { get; } = new List<string>
-        {
-            Resources.RemoteSourceViewModel_SortSelectionPopularity,
-            Resources.RemoteSourceViewModel_SortSelectionAtoZ
-        };
+        public ObservableCollection<string> SortOptions { get; } = new ObservableCollection<string>();
 
         public string SortSelection
         {
-            get { return _sortSelection; }
-            set { this.SetPropertyValue(ref _sortSelection, value); }
+            get
+            {
+                return _sortSelection;
+            }
+
+            set
+            {
+                _sortSelectionName = value == L(nameof(Resources.RemoteSourceViewModel_SortSelectionPopularity))
+                    ? "DownloadCount"
+                    : "Title";
+                this.SetPropertyValue(ref _sortSelection, value);
+            }
         }
 
         public bool CanGoToFirst()
@@ -244,7 +279,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
         {
             try
             {
-                if (!CanLoadRemotePackages() && Packages.Any())
+                if (!IsActive || (!CanLoadRemotePackages() && Packages.Any()))
                 {
                     return;
                 }
@@ -259,11 +294,11 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                 HasLoaded = false;
                 ShowShouldPreventPreloadMessage = false;
 
-                var sort = SortSelection == Resources.RemoteSourceViewModel_SortSelectionPopularity ? "DownloadCount" : "Title";
+                var sort = _sortSelectionName;
 
-                await _progressService.StartLoading(string.Format(Resources.RemoteSourceViewModel_LoadingPage, CurrentPage));
+                await _progressService.StartLoading(L(nameof(Resources.RemoteSourceViewModel_LoadingPage), CurrentPage));
 
-                _progressService.WriteMessage(Resources.RemoteSourceViewModel_FetchingPackages);
+                _progressService.WriteMessage(L(nameof(Resources.RemoteSourceViewModel_FetchingPackages)));
 
                 try
                 {
@@ -279,24 +314,58 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                                     IncludeAllVersions,
                                     MatchWord,
                                     Source.Value));
-                    var installed = await _chocolateyPackageService.GetInstalledPackages();
-                    var outdated = await _chocolateyPackageService.GetOutdatedPackages(false, null, forceCheckForOutdatedPackages);
+                    var installedPackages = await _chocolateyPackageService.GetInstalledPackages();
+                    
+                    PackageSource.Refresh();
 
                     PageCount = (int)Math.Ceiling((double)result.TotalCount / (double)PageSize);
                     Packages.Clear();
 
-                    result.Packages.ToList().ForEach(p =>
+                    // When showing all versions, the source returns them in the active sort order (e.g.
+                    // popularity / download count), which interleaves the versions of a package. Order each
+                    // package's versions newest-first, keeping the packages themselves in their original
+                    // (relevance) order.
+                    var packagesToDisplay = IncludeAllVersions
+                        ? result.Packages
+                            .GroupBy(package => package.Id, StringComparer.OrdinalIgnoreCase)
+                            .SelectMany(group => group.OrderByDescending(package => package.Version))
+                            .ToList()
+                        : result.Packages.ToList();
+
+                    packagesToDisplay.ForEach(p =>
                     {
-                        if (installed.Any(package => string.Equals(package.Id, p.Id, StringComparison.OrdinalIgnoreCase)))
+                        var remoteVersion = p.Version;
+
+                        if (IncludeAllVersions)
                         {
-                            p.IsInstalled = true;
+                            // When showing all versions, every row is a distinct version of the same package.
+                            // Only flag the row whose version is actually installed, and never overwrite the
+                            // displayed version - otherwise every row collapses to the installed version (#1146).
+                            var installedVersion = installedPackages.FirstOrDefault(package =>
+                                string.Equals(package.Id, p.Id, StringComparison.OrdinalIgnoreCase)
+                                && Equals(package.Version, p.Version));
+                            if (installedVersion != null)
+                            {
+                                p.IsPinned = installedVersion.IsPinned;
+                                p.IsInstalled = true;
+                            }
                         }
-                        if (outdated.Any(package => string.Equals(package.Id, p.Id, StringComparison.OrdinalIgnoreCase)))
+                        else
                         {
-                            p.IsLatestVersion = false;
+                            var installedPackage = installedPackages.FirstOrDefault(package => string.Equals(package.Id, p.Id, StringComparison.OrdinalIgnoreCase));
+                            if (installedPackage != null)
+                            {
+                                p.Version = installedPackage.Version;
+                                p.IsPinned = installedPackage.IsPinned;
+                                p.IsInstalled = true;
+                            }
                         }
 
-                        Packages.Add(Mapper.Map<IPackageViewModel>(p));
+                        var packageViewModel = Mapper.Map<IPackageViewModel>(p);
+                        packageViewModel.ChocolateySource = Source;
+                        packageViewModel.RemoteVersion = remoteVersion;
+                        packageViewModel.IsVersionRow = IncludeAllVersions;
+                        Packages.Add(packageViewModel);
                     });
 
                     if (_configService.GetEffectiveConfiguration().ExcludeInstalledPackages ?? false)
@@ -307,6 +376,13 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                     if (PageCount < CurrentPage)
                     {
                         CurrentPage = PageCount == 0 ? 1 : PageCount;
+                    }
+
+                    var outdatedPackages = await _chocolateyPackageService.GetOutdatedPackages(IncludePrerelease, forceCheckForOutdatedPackages: forceCheckForOutdatedPackages, source: Source);
+
+                    foreach (var update in outdatedPackages)
+                    {
+                        await _eventAggregator.PublishOnUIThreadAsync(new PackageOutdatedMessage(update.Id, update.Version, source: Source));
                     }
                 }
                 finally
@@ -320,9 +396,9 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             catch (Exception ex)
             {
                 Logger.Error(ex, "Failed to load new packages.");
-                await _progressService.ShowMessageAsync(
-                    Resources.RemoteSourceViewModel_FailedToLoad,
-                    string.Format(Resources.RemoteSourceViewModel_FailedToLoadRemotePackages, ex.Message));
+                await _dialogService.ShowMessageAsync(
+                    L(nameof(Resources.RemoteSourceViewModel_FailedToLoad)),
+                    L(nameof(Resources.RemoteSourceViewModel_FailedToLoadRemotePackages), ex.Message));
                 throw;
             }
         }
@@ -334,8 +410,16 @@ namespace ChocolateyGui.Common.Windows.ViewModels
 
         public async void CheckForOutdatedPackages()
         {
-            _chocolateyGuiCacheService.PurgeOutdatedPackages();
+            _chocolateyGuiCacheService.PurgeOutdatedPackages(Source, IncludePrerelease);
             await LoadPackages(true);
+        }
+
+        protected override async void OnActivate()
+        {
+            if (!HasLoaded)
+            {
+                await LoadPackages(false);
+            }
         }
 
         protected override void OnViewAttached(object view, object context)
@@ -347,7 +431,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
         {
             try
             {
-                ListViewMode = _configService.GetEffectiveConfiguration().DefaultToTileViewForRemoteSource ?? false ? ListViewMode.Tile : ListViewMode.Standard;
+                ListViewMode = _configService.GetEffectiveConfiguration().DefaultToTileViewForRemoteSource ?? true ? ListViewMode.Tile : ListViewMode.Standard;
                 ShowAdditionalPackageInformation = _configService.GetEffectiveConfiguration().ShowAdditionalPackageInformation ?? false;
 
                 Observable.FromEventPattern<EventArgs>(_configService, "SettingsChanged")
@@ -365,10 +449,6 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                         ListViewMode = appConfig.DefaultToTileViewForRemoteSource ?? false ? ListViewMode.Tile : ListViewMode.Standard;
                         ShowAdditionalPackageInformation = appConfig.ShowAdditionalPackageInformation ?? false;
                     });
-
-#pragma warning disable 4014
-                LoadPackages(false);
-#pragma warning restore 4014
 
                 var immediateProperties = new[]
                 {
@@ -399,17 +479,58 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             catch (InvalidOperationException ex)
             {
                 Logger.Error(ex, "Failed to initialize remote source view model.");
-                MessageBox.Show(
+                var message = L(nameof(Resources.RemoteSourceViewModel_UnableToConnectToFeed));
+                var caption = L(nameof(Resources.RemoteSourceViewModel_FeedSearchError));
+                ChocolateyMessageBox.Show(
                     string.Format(
                         CultureInfo.InvariantCulture,
-                        Resources.RemoteSourceViewModel_UnableToConnectToFeed,
+                        message,
                         Source.Value),
-                    Resources.RemoteSourceViewModel_FeedSearchError,
+                    caption,
                     MessageBoxButton.OK,
                     MessageBoxImage.Error,
                     MessageBoxResult.OK,
                     MessageBoxOptions.ServiceNotification);
             }
+        }
+
+        protected override void OnLanguageChanged()
+        {
+            AddSortOptions();
+
+            SortSelection = _sortSelectionName == "DownloadCount"
+                ? L(nameof(Resources.RemoteSourceViewModel_SortSelectionPopularity))
+                : L(nameof(Resources.RemoteSourceViewModel_SortSelectionAtoZ));
+
+            RemoveOldSortOptions();
+        }
+
+        private void AddSortOptions()
+        {
+            var downloadCount = L(nameof(Resources.RemoteSourceViewModel_SortSelectionPopularity));
+            var title = L(nameof(Resources.RemoteSourceViewModel_SortSelectionAtoZ));
+
+            var index = SortOptions.IndexOf(downloadCount);
+
+            if (index == -1)
+            {
+                SortOptions.Insert(0, downloadCount);
+            }
+
+            index = SortOptions.IndexOf(title);
+
+            if (index == -1)
+            {
+                SortOptions.Insert(1, title);
+            }
+        }
+
+        private void RemoveOldSortOptions()
+        {
+            var downloadCount = L(nameof(Resources.RemoteSourceViewModel_SortSelectionPopularity));
+            var title = L(nameof(Resources.RemoteSourceViewModel_SortSelectionAtoZ));
+
+            SortOptions.RemoveAll(so => so != downloadCount && so != title);
         }
 
         private void SubscribeToLoadPackagesOnSearchQueryChange()

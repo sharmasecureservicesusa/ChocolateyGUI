@@ -8,33 +8,26 @@ You can install Chocolatey GUI via Chocolatey itself by executing:
 
 ```choco install ChocolateyGUI```
 
-If you are interested in trying out the latest pre-release version of Chocolatey GUI then you can use the following installation command:
-
-```choco install chocolateygui --source https://www.myget.org/F/chocolateygui/ --pre```
-
-This uses the public Chocolatey GUI feed which is hosted on [MyGet.org](https://www.myget.org) as the source.
-
 ## Build Status
 
-TeamCity  | Appveyor
-------------- | -------------
-[![TeamCity Build Status](http://img.shields.io/teamcity/codebetter/bt613.svg)](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt613) | [![Appveyor Build status](https://ci.appveyor.com/api/projects/status/t7p3ywv3msu5ahl7/branch/develop?svg=true)](https://ci.appveyor.com/project/chocolatey/chocolateygui/branch/develop)
+| GitHub Action                                                                                                                                                                                                  |
+|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [![GitHub Workflow Status (branch)](https://img.shields.io/github/workflow/status/chocolatey/ChocolateyGUI/Build/develop?logo=github)](https://github.com/chocolatey/ChocolateyGUI/actions/workflows/build.yml)  |
 
 
 ## Chat Room
 
-Come join in the conversation about Chocolatey GUI in our Gitter Chat Room
+Come join in the conversation about Chocolatey GUI in our Community Chat Room
 
-[![Gitter chat](https://badges.gitter.im/chocolatey/ChocolateyGUI.png)](https://gitter.im/chocolatey/ChocolateyGUI)
+[![Discord](https://img.shields.io/discord/778552361454141460?logo=Discord)](https://ch0.co/community)
 
 Or, you can find us in IRC at #chocolatey.
 
 ## Information
 
-* [Community Feed aka Chocolatey.org](https://chocolatey.org) (if this is down, try the backup at <http://chocolatey.apphb.com> )
-* [Mailing List/Forum](http://groups.google.com/group/chocolateygui)
+* [Chocolatey Community Repository](https://community.chocolatey.org)
+* [Chocolatey Documentation](https://docs.chocolatey.org)
 * [Twitter](https://twitter.com/chocolateynuget)
-* [Build Status Email List](http://groups.google.com/group/chocolatey-build-status)
 
 ### Documentation
 
@@ -42,7 +35,7 @@ You can find information about Chocolatey GUI here: [https://docs.chocolatey.org
 
 ### Requirements
 
-* .NET Framework 4.5.2
+* .NET Framework 4.8
 * Should work on all Windows Operating Systems from Windows 7 SP1 and above, and Windows Server 2008 R2 SP1 and above
 
 ### License / Credits
@@ -77,19 +70,23 @@ If you would like to contribute code or help squash a bug or two, that's awesome
 
 ### Building
 
-* It is assumed that a version of Visual Studio 2017 is already installed on the machine being used to complete the build
-  * Visual Studio 2017 shipped with an MSBuild Tool Version for 2015, if you don't have 2017 installed, and, for example, only have Visual Studio 2019 installed, then it is likely that the build will fail.
-  * In this situation, you have two choices
-    * Install the Microsoft Build Tools for 2015.  This can be done using the following command `choco install microsoft-build-tools --version 14.0.25420.1`
-    * Uncomment the line in the recipe.cake file that contains `buildMSBuildToolVersion: MSBuildToolVersion.VS2019` and comment the line above it
+* It is assumed that a version of Visual Studio 2019 or newer is already installed on the machine being used to complete the build.
 * `choco install wixtoolset -y`
-* Install WiX toolset integration for your Visual Studio Integration from [here](https://wixtoolset.org/releases/)
-* **OPTIONAL:** If you have Visual Studio 2017 installed, you may need to set `FXCOPDIR` environment variable. You can typically find that at `"C:\Program Files (x86)\Microsoft Visual Studio\2017\<sku>\Team Tools\Static Analysis Tools\FxCop\FxCopCmd.exe"`. Run something like `[Environment]::SetEnvironmentVariable("FXCOPDIR","C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\Team Tools\Static Analysis Tools\FxCop", 'User')` (for build machines, use `Machine` instead of `User`).
-* From and Administrative PowerShell Window, navigate to the folder where you have cloned the Chocolatey GUI repository and run `build.ps1`, this will run Cake and it will go through the build script.
+* **OPTIONAL:** Set `FXCOPDIR` environment variable, which can be set using [vswhere](https://chocolatey.org/packages/vswhere) and the following command:
+   ```ps1
+   $FXCOPDIR = vswhere -products * -latest -prerelease -find **/FxCopCmd.exe
+   [Environment]::SetEnvironmentVariable("FXCOPDIR", $FXCOPDIR, 'User')
+   refreshenv
+   ```
+* Install WiX toolset integration for your Visual Studio Integration from [here](https://marketplace.visualstudio.com/items?itemName=WixToolset.WixToolsetVisualStudio2019Extension)
+* From an **Administrative** PowerShell Window, navigate to the folder where you have cloned the Chocolatey GUI repository and run `build.ps1`, this will run Cake and it will go through the build script.
+  ```
+  ./build.ps1
+  ```
 
 ### Localization
 
-If you are interested in helping with the effort in translating the various portions of the Chocolatey GUI UI into different languages, you can find out more about using the [transifex](https://www.transifex.com/) service in this [how to article](https://chocolatey.github.io/ChocolateyGUI/docs/localization).
+If you are interested in helping with the effort in translating the various portions of the Chocolatey GUI UI into different languages, you can find out more about using the [transifex](https://www.transifex.com/) service in this [how to article](https://docs.chocolatey.org/en-us/chocolatey-gui/localization).
 
 ## Committers
 

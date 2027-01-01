@@ -9,57 +9,38 @@
     <projectUrl>https://github.com/chocolatey/ChocolateyGUI</projectUrl>
     <projectSourceUrl>https://github.com/chocolatey/ChocolateyGUI</projectSourceUrl>
     <packageSourceUrl>https://github.com/chocolatey/ChocolateyGUI/tree/develop/nuspec/chocolatey</packageSourceUrl>
-    <iconUrl>https://raw.githubusercontent.com/chocolatey/choco/master/docs/logo/chocolateyicon.gif</iconUrl>
+    <iconUrl>https://img.chocolatey.org/nupkg/chocolateyicon.png</iconUrl>
     <licenseUrl>https://raw.githubusercontent.com/chocolatey/ChocolateyGUI/develop/LICENSE.txt</licenseUrl>
     <bugTrackerUrl>https://github.com/chocolatey/ChocolateyGUI/issues</bugTrackerUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <copyright>2017-2023 Chocolatey Software, Inc</copyright>
     <description>
 Chocolatey GUI is a delicious GUI on top of the Chocolatey command line tool.
 
-## Features
-
-* View all **installed** and **available** packages
-* **Upgrade** installed, but outdated packages
-* **Install** and **uninstall** packages
-* See detailed **package information**
-
 ## Package Parameters
 
-- `/ShowConsoleOutput` - Enables/disables whether or not Chocolatey GUI shows output from the commands being executed when a job is running
-- `/DefaultToTileViewForLocalSource` - Enables/disables whether or not Chocolatey GUI defauls to tile instead of list view for the local source view
-- `/DefaultToTileViewForRemoteSource` - Enables/disables whether or not Chocolatey GUI defauls to tile instead of list view for all remote source views
-- `/UseDelayedSearch` - Enables/disables whether or not Chocolatey GUI uses a live search, which returns results after a short delay without clicking the search button
-- `/PreventPreload` - Prevents preloading results with a blank search when opening the remote source view.
-- `/PreventAutomatedOutdatedPackagesCheck - Prevents automated check for outdated packages on startup.
-- `/ExcludeInstalledPackages` - Enables/disables whether or not Chocolatey GUI shows packages that are already installed when viewing sources
-- `/ShowAggregatedSourceView` - Enables/disables whether or not Chocolatey GUI shows an additional source combining all sources into one location
-- `/ShowAdditionalPackageInformation` - Show additional package information on Local and Remote views.
-- `/AllowNonAdminAccessToSettings` - Controls whether or not a non-administrator user can access the Settings Screen.  NOTE: This feature will only work when using the licensed extension for Chocolatey and Chocolatey GUI.
-- `/UseKeyboardBindings` - Allows keyboard bindings to be used to interact with different areas of the Chocolatey GUI User Interface.
-- `/HidePackageDownloadCount` - Allows keyboard bindings to be used to interact with different areas of the Chocolatey GUI User Interface.
-- `/OutdatedPackagesCacheDurationInMinutes` - The length of time, in minutes, which Chocolatey GUI will wait before invalidating the cached result of outdated packages for the machine
-
-As an example, the following installation command could be used to enable `ShowConsoleOutput` to ensure `UseDelayedSearch` is disabled, and set the output cache to 120 minutes:
-
-`choco install chocolateygui --params="'/ShowConsoleOutput=$true /UseDelayedSearch=$false /OutdatedPackagesCacheDurationInMinutes=120'"`
-  </description>
+See [Chocolatey GUI documentation page](https://docs.chocolatey.org/en-us/chocolatey-gui/setup/installation#package-parameters) for available package parameters.
+    </description>
     <summary>A GUI for Chocolatey</summary>
   <releaseNotes>
-All release notes for Chocolatey GUI can be found on the GitHub site - https://github.com/chocolatey/ChocolateyGUI/releases
+All release notes for Chocolatey GUI can be found on the docs site - https://docs.chocolatey.org/en-us/chocolatey-gui/release-notes
   </releaseNotes>
     <tags>chocolateygui chocolatey admin foss</tags>
     <dependencies>
-      <dependency id="Chocolatey" version="0.10.8" />
+      <dependency id="Chocolatey" version="[2.7.0, 2.999.999]" />
       <dependency id="chocolatey-core.extension" version="1.3.3" />
-      <dependency id="dotnet4.5.2" version="4.5.2.20140902" />
+      <dependency id="dotnetfx" version="4.8.0.20190930" />
     </dependencies>
   </metadata>
   <files>
     <file src="chocolateyInstall.ps1" target="tools"/>
     <file src="chocolateyUninstall.ps1" target="tools"/>
     <file src="helper.ps1" target="tools"/>
-    <file src="..\..\BuildArtifacts\ChocolateyGUI.msi" target="tools"/>
-    <file src="..\..\LICENSE.txt" target="tools\LICENSE.txt"/>
+    <file src="..\..\..\ChocolateyGUI.msi" target="tools"/>
+    <file src="..\..\..\..\LICENSE.txt" target="legal\LICENSE.txt"/>
+    <file src="..\..\..\..\CREDITS.md" target="legal\CREDITS.md" />
+    <file src="..\..\..\..\CREDITS.json" target="legal\CREDITS.json" />
+    <file src="..\..\..\..\CREDITS.pdf" target="legal\CREDITS.pdf" />
     <file src="VERIFICATION.txt" target="tools"/>
   </files>
 </package>

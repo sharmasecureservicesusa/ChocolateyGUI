@@ -15,33 +15,39 @@ using System.Reactive.Linq;
 using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Input;
-using System.Xml;
 using AutoMapper;
 using Caliburn.Micro;
-using chocolatey;
 using ChocolateyGui.Common.Base;
 using ChocolateyGui.Common.Enums;
 using ChocolateyGui.Common.Models;
 using ChocolateyGui.Common.Models.Messages;
 using ChocolateyGui.Common.Properties;
 using ChocolateyGui.Common.Services;
+using ChocolateyGui.Common.Utilities;
 using ChocolateyGui.Common.ViewModels;
 using ChocolateyGui.Common.ViewModels.Items;
 using ChocolateyGui.Common.Windows.Services;
 using ChocolateyGui.Common.Windows.Utilities.Extensions;
+using MahApps.Metro.Controls.Dialogs;
 using Serilog;
 
 namespace ChocolateyGui.Common.Windows.ViewModels
 {
-    public sealed class LocalSourceViewModel : Screen, ISourceViewModelBase, IHandleWithTask<PackageChangedMessage>
+    public sealed class LocalSourceViewModel : 
+        ViewModelScreen,
+        ISourceViewModelBase,
+        IHandleWithTask<PackageInstalledMessage>,
+        IHandle<PackageUninstalledMessage>
     {
         private static readonly ILogger Logger = Log.ForContext<LocalSourceViewModel>();
         private readonly IChocolateyService _chocolateyService;
         private readonly List<IPackageViewModel> _packages;
         private readonly IPersistenceService _persistenceService;
         private readonly IChocolateyGuiCacheService _chocolateyGuiCacheService;
+        private readonly IDialogService _dialogService;
         private readonly IProgressService _progressService;
         private readonly IConfigService _configService;
+        private readonly IAllowedCommandsService _allowedCommandsService;
         private readonly IEventAggregator _eventAggregator;
         private readonly IMapper _mapper;
         private bool _exportAll = true;
@@ -57,24 +63,43 @@ namespace ChocolateyGui.Common.Windows.ViewModels
         private bool _firstLoadIncomplete = true;
         private ListViewMode _listViewMode;
         private bool _showAdditionalPackageInformation;
+        private string _resourceId;
 
         public LocalSourceViewModel(
             IChocolateyService chocolateyService,
+            IDialogService dialogService,
             IProgressService progressService,
             IPersistenceService persistenceService,
             IChocolateyGuiCacheService chocolateyGuiCacheService,
             IConfigService configService,
+            IAllowedCommandsService allowedCommandsService,
             IEventAggregator eventAggregator,
             string displayName,
-            IMapper mapper)
+            IMapper mapper,
+            TranslationSource translator)
+        : base(translator)
         {
             _chocolateyService = chocolateyService;
+            _dialogService = dialogService;
             _progressService = progressService;
             _persistenceService = persistenceService;
             _chocolateyGuiCacheService = chocolateyGuiCacheService;
             _configService = configService;
+            _allowedCommandsService = allowedCommandsService;
 
-            DisplayName = displayName;
+            if (displayName[0] == '[' && displayName[displayName.Length - 1] == ']')
+            {
+                _resourceId = displayName.Trim('[', ']');
+                DisplayName = translator[_resourceId];
+                translator.PropertyChanged += (sender, e) =>
+                {
+                    DisplayName = translator[_resourceId];
+                };
+            }
+            else
+            {
+                DisplayName = displayName;
+            }
 
             _packages = new List<IPackageViewModel>();
             Packages = new ObservableCollection<IPackageViewModel>();
@@ -165,39 +190,60 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             set { this.SetPropertyValue(ref _firstLoadIncomplete, value); }
         }
 
+        public bool IsUpgradeAllowed
+        {
+            get { return _allowedCommandsService.IsUpgradeCommandAllowed; }
+        }
+
+        public bool IsUpgradeAllAllowed
+        {
+            get { return _allowedCommandsService.IsUpgradeAllCommandAllowed; }
+        }
+
         public bool CanUpdateAll()
         {
-            return Packages.Any(p => p.CanUpdate);
+            return Packages.Any(p => p.CanUpdate) && _allowedCommandsService.IsUpgradeCommandAllowed && _allowedCommandsService.IsUpgradeAllCommandAllowed;
         }
 
         public async void UpdateAll()
         {
             try
             {
-                await _progressService.StartLoading(Resources.LocalSourceViewModel_Packages, true);
-                IsLoading = true;
-
-                _progressService.WriteMessage(Resources.LocalSourceViewModel_FetchingPackages);
-                var token = _progressService.GetCancellationToken();
-                var packages = Packages.Where(p => p.CanUpdate && !p.IsPinned).ToList();
-                double current = 0.0f;
-                foreach (var package in packages)
+                var result = MessageDialogResult.Affirmative;
+                if (!_configService.GetEffectiveConfiguration().SkipModalDialogConfirmation.GetValueOrDefault(false))
                 {
-                    if (token.IsCancellationRequested)
-                    {
-                        await _progressService.StopLoading();
-                        IsLoading = false;
-                        return;
-                    }
-
-                    _progressService.Report(Math.Min(current++ / packages.Count, 100));
-                    await package.Update();
+                    result = await _dialogService.ShowConfirmationMessageAsync(
+                        L(nameof(Resources.Dialog_AreYouSureTitle)),
+                        L(nameof(Resources.Dialog_AreYouSureUpdateAllMessage)));
                 }
 
-                await _progressService.StopLoading();
-                IsLoading = false;
-                ShowOnlyPackagesWithUpdate = false;
-                RefreshPackages();
+                if (result == MessageDialogResult.Affirmative)
+                {
+                    await _progressService.StartLoading(L(nameof(Resources.LocalSourceViewModel_Packages)), true);
+                    IsLoading = true;
+
+                    _progressService.WriteMessage(L(nameof(Resources.LocalSourceViewModel_FetchingPackages)));
+                    var token = _progressService.GetCancellationToken();
+                    var packages = Packages.Where(p => p.CanUpdate && !p.IsPinned).ToList();
+                    double current = 0.0f;
+                    foreach (var package in packages)
+                    {
+                        if (token.IsCancellationRequested)
+                        {
+                            await _progressService.StopLoading();
+                            IsLoading = false;
+                            return;
+                        }
+
+                        _progressService.Report(Math.Min(current++ / packages.Count, 100));
+                        await package.Update();
+                    }
+
+                    await _progressService.StopLoading();
+                    IsLoading = false;
+                    ShowOnlyPackagesWithUpdate = false;
+                    RefreshPackages();
+                }
             }
             catch (Exception ex)
             {
@@ -206,37 +252,25 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             }
         }
 
-        public void ExportAll()
+        public async void ExportAll()
         {
             _exportAll = false;
 
             try
             {
-                using (var fileStream = _persistenceService.SaveFile("*.config", Resources.LocalSourceViewModel_ConfigFiles.format_with("(.config)|*.config")))
+                var exportFilePath = _persistenceService.GetFilePath("*.config", L(nameof(Resources.LocalSourceViewModel_ConfigFiles), "(.config)|*.config"));
+
+                if (string.IsNullOrEmpty(exportFilePath))
                 {
-                    if (fileStream == null)
-                    {
-                        return;
-                    }
-
-                    var settings = new XmlWriterSettings { Indent = true };
-
-                    using (var xw = XmlWriter.Create(fileStream, settings))
-                    {
-                        xw.WriteStartDocument();
-                        xw.WriteStartElement("packages");
-
-                        foreach (var package in Packages)
-                        {
-                            xw.WriteStartElement("package");
-                            xw.WriteAttributeString("id", package.Id);
-                            xw.WriteAttributeString("version", package.Version.ToString());
-                            xw.WriteEndElement();
-                        }
-
-                        xw.WriteEndElement();
-                    }
+                    return;
                 }
+
+                await _chocolateyService.ExportPackages(exportFilePath, true);
+
+                await _dialogService.ShowMessageAsync(
+                        L(nameof(Resources.LocalSourceView_ButtonExport)),
+                        L(nameof(Resources.LocalSourceViewModel_ExportComplete), exportFilePath))
+                    .ConfigureAwait(false);
             }
             catch (Exception ex)
             {
@@ -261,7 +295,9 @@ namespace ChocolateyGui.Common.Windows.ViewModels
 
         public async Task CheckForOutdatedPackages()
         {
-            _chocolateyGuiCacheService.PurgeOutdatedPackages();
+            // We need to clear out all files, as there may be incorrect information cached for 
+            // all the sources.
+            _chocolateyGuiCacheService.PurgeOutdatedPackages(source: null, includePrerelease: false);
             await CheckOutdated(true);
         }
 
@@ -275,41 +311,14 @@ namespace ChocolateyGui.Common.Windows.ViewModels
             await LoadPackages();
         }
 
-        public async Task Handle(PackageChangedMessage message)
+        public void Handle(PackageUninstalledMessage message)
         {
-            switch (message.ChangeType)
-            {
-                case PackageChangeType.Pinned:
-                    PackageSource.Refresh();
-                    break;
-                case PackageChangeType.Unpinned:
-                    var package = Packages.First(p => p.Id == message.Id);
-                    if (package.LatestVersion != null)
-                    {
-                        PackageSource.Refresh();
-                    }
-                    else
-                    {
-                        var outOfDatePackages =
-                            await _chocolateyService.GetOutdatedPackages(package.IsPrerelease, package.Id, false);
-                        foreach (var update in outOfDatePackages)
-                        {
-                            await _eventAggregator.PublishOnUIThreadAsync(new PackageHasUpdateMessage(update.Id, update.Version));
-                        }
+            Packages.Remove(Packages.First(p => p.Id == message.Id));
+        }
 
-                        PackageSource.Refresh();
-                    }
-
-                    break;
-
-                case PackageChangeType.Uninstalled:
-                    Packages.Remove(Packages.First(p => p.Id == message.Id));
-                    break;
-
-                default:
-                    await LoadPackages();
-                    break;
-            }
+        public async Task Handle(PackageInstalledMessage message)
+        {
+            await LoadPackages();
         }
 
 #pragma warning disable RECS0165 // Asynchronous methods should return a Task instead of void
@@ -323,7 +332,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                     return;
                 }
 
-                ListViewMode = _configService.GetEffectiveConfiguration().DefaultToTileViewForLocalSource ?? false ? ListViewMode.Tile : ListViewMode.Standard;
+                ListViewMode = _configService.GetEffectiveConfiguration().DefaultToTileViewForLocalSource ?? true ? ListViewMode.Tile : ListViewMode.Standard;
                 ShowAdditionalPackageInformation = _configService.GetEffectiveConfiguration().ShowAdditionalPackageInformation ?? false;
 
                 Observable.FromEventPattern<EventArgs>(_configService, "SettingsChanged")
@@ -370,10 +379,10 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                 var chocoPackage = _packages.FirstOrDefault(p => p.Id.ToLower() == "chocolatey");
                 if (chocoPackage != null && chocoPackage.CanUpdate)
                 {
-#pragma warning disable CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
-                    _progressService.ShowMessageAsync(Resources.LocalSourceViewModel_Chocolatey, Resources.LocalSourceViewModel_UpdateAvailableForChocolatey)
+                    await _dialogService.ShowMessageAsync(
+                            L(nameof(Resources.LocalSourceViewModel_Chocolatey)),
+                            L(nameof(Resources.LocalSourceViewModel_UpdateAvailableForChocolatey)))
                         .ConfigureAwait(false);
-#pragma warning restore CS4014 // Because this call is not awaited, execution of the current method continues before the call is completed
                 }
             }
             catch (Exception ex)
@@ -431,6 +440,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
 
             foreach (var packageViewModel in packages)
             {
+                packageViewModel.ChocolateySource = null;
                 _packages.Add(packageViewModel);
                 Packages.Add(packageViewModel);
             }
@@ -446,10 +456,10 @@ namespace ChocolateyGui.Common.Windows.ViewModels
 
             try
             {
-                var updates = await _chocolateyService.GetOutdatedPackages(false, null, forceCheckForOutdated);
+                var updates = await _chocolateyService.GetOutdatedPackages(includePrerelease: false, forceCheckForOutdatedPackages: forceCheckForOutdated, source: null);
 
                 // Use a list of task for correct async loop
-                var listOfTasks = updates.Select(update => _eventAggregator.PublishOnUIThreadAsync(new PackageHasUpdateMessage(update.Id, update.Version))).ToList();
+                var listOfTasks = updates.Select(update => _eventAggregator.PublishOnUIThreadAsync(new PackageOutdatedMessage(update.Id, update.Version, source: null))).ToList();
                 await Task.WhenAll(listOfTasks);
 
                 PackageSource.Refresh();
@@ -472,7 +482,7 @@ namespace ChocolateyGui.Common.Windows.ViewModels
                 // outdated packages. We should only enable the checkbox here when: (or)
                 // 1. the "Prevent Automated Outdated Packages Check" is disabled
                 // 2. forced a check for outdated packages.
-                IsShowOnlyPackagesWithUpdateEnabled = !_configService.GetEffectiveConfiguration().PreventAutomatedOutdatedPackagesCheck ?? false || forceCheckForOutdated;
+                IsShowOnlyPackagesWithUpdateEnabled = forceCheckForOutdated || !(_configService.GetEffectiveConfiguration().PreventAutomatedOutdatedPackagesCheck ?? false);
 
                 // Force invalidating the command stuff.
                 // This helps us to prevent disabled buttons after executing this routine.
